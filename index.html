@@ -453,7 +453,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
             <li>Sumpit bambu free (2)</li>
             <li>Tambah hari Rp10.000</li>
           </ul>
-          <a class="btn btn-ghost" data-booking data-paket="Paket Basic Rp35.000" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Paket Basic</a>
+          <a class="btn btn-ghost" data-booking data-paket="Paket Basic" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Paket Basic</a>
         </article>
         <article class="card featured">
           <span class="badge">Paling lengkap</span>
@@ -473,7 +473,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
             <li>Sumpit bambu free (2)</li>
             <li>Tambah hari Rp15.000</li>
           </ul>
-          <a class="btn btn-primary" data-booking data-paket="Grill Mate Rp45.000" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
+          <a class="btn btn-primary" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
         </article>
       </div>
     </div>
@@ -578,9 +578,11 @@ if (WA_NUMBER) {
 }
 document.querySelectorAll("[data-booking]").forEach((a) => {
   const paket = a.getAttribute("data-paket");
-  const text = paket
-    ? "Halo admin My Grill Surabaya, saya mau booking " + paket + ". Tanggal sewanya: "
-    : "Halo admin My Grill Surabaya, saya mau tanya sewa alat grill. Tanggal sewanya: ";
+  const text = paket === "sewa satuan"
+    ? "Halo, saya mau tanya sewa satuan."
+    : paket
+      ? "Halo, saya mau sewa " + paket + "."
+      : "Halo, saya mau sewa alat grill.";
   a.href = WA_NUMBER ? "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text) : IG_URL;
 });
 
