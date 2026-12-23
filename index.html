@@ -772,6 +772,11 @@ h1 .line:nth-child(2)>span{animation-delay:.12s}
   .step::before{transform:scaleX(1)}
   .hero::after{transform:none}
 }
+
+/* FINALFIX critique: no wrong-price count-up, gentle watermark, deliberate bands */
+#satuan{border-bottom:2px solid var(--olive-950)}
+#faq,main>section:last-child{background:#f8f1de}
+.hero::after{left:.06em}
 </style>
 <script type="application/ld+json">
 {
@@ -1227,7 +1232,7 @@ onScroll();
     let ticking=false;
     const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
       const y=Math.min(window.scrollY,700);
-      hero.style.setProperty("--wmx",(-y*.14)+"px");ticking=false;});};
+      hero.style.setProperty("--wmx",(y*.045)+"px");ticking=false;});};
     window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   }
   const heroPhoto=document.querySelector(".hero-card .photo");
@@ -1252,7 +1257,7 @@ onScroll();
     }
   }),{threshold:.25});
   document.querySelectorAll(".compare").forEach(el=>io2.observe(el));
-  document.querySelectorAll(".big-price").forEach(el=>{
+  document.querySelectorAll(".big-price-disabled").forEach(el=>{
     const m=el.textContent.replace(/[^0-9]/g,"");el.dataset.count=m;io2.observe(el);});
 })();
 </script>
