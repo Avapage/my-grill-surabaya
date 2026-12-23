@@ -979,7 +979,7 @@ h1 .line:nth-child(2)>span{animation-delay:.12s}
           <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
           <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per sewa. Tambah hari Rp15.000.</p>
           <a class="btn btn-primary" id="calc-book" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
-          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Surabaya sekarang <b id="sby-clock">--:--:--</b> WIB</div>
+          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Surabaya sekarang <b id="sby-clock">--:--</b> WIB</div>
         </div>
       </div>
     </div>
@@ -1327,9 +1327,9 @@ onScroll();
   const clock=document.getElementById("sby-clock");
   if(clock){
     const tick=()=>{clock.textContent=new Intl.DateTimeFormat("id-ID",
-      {timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false})
+      {timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hour12:false})
       .format(new Date()).replace(/\./g,":");};
-    tick();setInterval(tick,1000);
+    tick();setInterval(tick,15000);
   }
 })();
 </script>
