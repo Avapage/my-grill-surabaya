@@ -1136,6 +1136,16 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
 .satuan-items button[aria-pressed="true"]{background:var(--olive-950);border-color:var(--olive-950);color:#fff}
 .satuan-note{font-size:.86rem;color:var(--muted);margin:.7rem 0 0}
 .foot{grid-template-columns:1.6fr .8fr 1fr}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.2rem}
+.trust-card{background:#fffdf4;border:1.5px solid rgba(23,56,36,.32);border-radius:6px;
+  padding:1.15rem;text-decoration:none;color:inherit;display:block;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.trust-card:hover{transform:translateY(-3px);border-color:var(--flame-deep);
+  box-shadow:6px 6px 0 rgba(13,36,21,.14)}
+.trust-card b{display:block;font-size:1.02rem;margin-bottom:.35rem}
+.trust-card span{color:var(--muted);font-size:.92rem;line-height:1.55}
+.trust-note{margin-top:1rem;color:var(--muted);line-height:1.65;max-width:52rem}
+@media(max-width:800px){.trust-grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -1166,6 +1176,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
    "logo": "https://my-grill-surabaya.netlify.app/assets/logo.webp",
    "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Tanah Kali Kedinding, Kenjeran",
     "addressLocality": "Surabaya",
     "addressRegion": "Jawa Timur",
     "addressCountry": "ID"
@@ -1324,7 +1335,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
       <div>
         <span class="eyebrow"><svg class="flame-mark" viewBox="0 0 24 30" aria-hidden="true"><path fill="#e06a1f" d="M12 1c1 5-4 7-4 12a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5 3 1.6 5 4.6 5 8.2A8 8 0 0 1 4 16.5C4 9 10 6 12 1z"/><path fill="#f2a541" d="M12 13c.6 2.6-2.2 3.6-2.2 6a2.4 2.4 0 0 0 4.8 0c0-2.2-1.8-3.2-2.6-6z"/></svg>Sewa alat grill di Surabaya, mulai Rp2.000</span>
         <h1><span class="line"><span>Sewa alat grill Surabaya.</span></span><span class="line"><span><span class="hl">Grill-an seru,</span> tanpa ribet.</span></span></h1>
-        <p class="lead">Buat BBQ-an di rumah, kos, apartemen, atau piknik bareng teman. Pilih paket lengkap atau sewa satuan sesuai kebutuhan, lalu booking lewat WhatsApp.</p>
+        <p class="lead">Buat BBQ-an di rumah, kos, apartemen, atau piknik bareng teman. Pilih paket lengkap atau sewa satuan sesuai kebutuhan, lalu booking lewat WhatsApp. Gunakan kompor di area terbuka atau berventilasi baik.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener" data-channel-label>Booking via Instagram</a>
           <a class="btn btn-light" href="#paket">Lihat Paket dan Harga</a>
@@ -1366,7 +1377,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
           <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
           <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per sewa. Tambah hari Rp15.000.</p>
           <a class="btn btn-primary" id="calc-book" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
-          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Surabaya sekarang <b id="sby-clock">--:--</b> WIB</div>
+          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Buka setiap hari. Surabaya sekarang <b id="sby-clock">--:--</b> WIB</div>
         </div>
       </div>
     </div>
@@ -1469,12 +1480,13 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
           <h2>Yang perlu disiapkan</h2>
         </div>
         <ul class="rules">
-          <li><b>Jaminan</b><span>Siapkan salah satu identitas: KTP, SIM, atau KTM, atau deposit sesuai kesepakatan dengan admin.</span></li>
-          <li><b>Pembayaran</b><span>DP atau pelunasan mengikuti arahan admin saat booking dikonfirmasi.</span></li>
+          <li><b>Jaminan</b><span>Siapkan salah satu identitas: KTP, SIM, atau KTM, atau deposit. Tanyakan mekanismenya di WhatsApp sebelum serah terima, identitas ditahan atau cukup dicatat dan depositnya berapa. Sepakat dulu, baru serahkan.</span></li>
+          <li><b>Pembayaran</b><span>Metode bayar, nominal DP, dan pelunasan dikonfirmasi admin sebelum booking final. Simpan bukti bayarnya.</span></li>
           <li><b>Kebersihan</b><span>Alat dikembalikan dalam keadaan bersih dan lengkap seperti saat diterima.</span></li>
           <li><b>Kerusakan</b><span>Alat hilang atau rusak jadi tanggung jawab penyewa, diganti sesuai nilai alat.</span></li>
           <li><b>Tambah hari</b><span>Mau perpanjang? Chat admin sebelum masa sewa habis buat cek jadwal berikutnya.</span></li>
           <li><b>Ongkos antar</b><span>Kalau diantar, ongkosnya tergantung jarak dan dikonfirmasi admin sebelum booking final, jadi tidak ada biaya kejutan.</span></li>
+          <li><b>Keselamatan</b><span>Pakai kompor portable di area terbuka atau berventilasi baik, jauh dari bahan mudah terbakar. Jangan tinggalkan api menyala tanpa pengawasan.</span></li>
           <li><b>Keterlambatan</b><span>Kalau jadwal berubah, chat admin sebelum jam kembali yang disepakati. Perpanjangan mengikuti tarif tambah hari selama alat belum dibooking penyewa berikutnya.</span></li>
         </ul>
       </div>
@@ -1489,8 +1501,33 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <details><summary>Berapa harga sewa alat grill di Surabaya?</summary><div class="faq-body"><p>Paket Basic Rp35.000 dan Grill Mate Rp45.000 per sewa. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate.</p></div></details>
         <details><summary>Bisa sewa kompor portable atau grill pan saja?</summary><div class="faq-body"><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000 tanpa ambil paket, termasuk kompor portable, grill pan, dan capitan. Pilih alatnya di bagian Sewa Satuan, lalu chat admin untuk harga alat itu dan cek tanggal.</p></div></details>
         <details><summary>Satu hari sewa dihitung bagaimana?</summary><div class="faq-body"><p>Harga paket berlaku per masa sewa, tambah hari dikenai tarif tambah hari paketnya. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal.</p></div></details>
-        <details><summary>Lokasinya di Surabaya mana?</summary><div class="faq-body"><p>My Grill Surabaya melayani Surabaya dan sekitarnya, termasuk Surabaya Utara. <a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat titiknya di Google Maps</a> kalau mau ambil sendiri. Sebut lokasimu saat chat, admin cek bisa diantar, COD, atau lebih enak ambil sendiri.</p></div></details>
+        <details><summary>Lokasinya di Surabaya mana?</summary><div class="faq-body"><p>Base My Grill Surabaya di Tanah Kali Kedinding, Kenjeran, Surabaya Utara, melayani Surabaya dan sekitarnya. <a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat titiknya di Google Maps</a> kalau mau ambil sendiri. Sebut lokasimu saat chat, admin cek bisa diantar, COD, atau lebih enak ambil sendiri.</p></div></details>
       </div>
+    </div>
+  </section>
+
+  <section id="kepercayaan" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Kepercayaan</span>
+        <h2>Cek dulu, baru booking</h2>
+        <p>Belum kenal My Grill? Wajar kalau mau verifikasi dulu. Ini yang bisa kamu cek sendiri sebelum chat.</p>
+      </div>
+      <div class="trust-grid">
+        <a class="trust-card" href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">
+          <b>Titik lokasi jelas</b>
+          <span>Base di Tanah Kali Kedinding, Kenjeran, Surabaya Utara. Buka titiknya di Google Maps buat cek jarak dan rute ambil sendiri.</span>
+        </a>
+        <a class="trust-card" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">
+          <b>Instagram aktif</b>
+          <span>Lihat katalog dan aktivitas My Grill di @mygrillsurabaya sebelum memutuskan booking.</span>
+        </a>
+        <a class="trust-card" href="#paket">
+          <b>Harga dan isi tertulis</b>
+          <span>Isi paket, harga, dan tarif tambah hari tertulis di halaman ini. Estimasi kalkulator ikut terkirim ke WhatsApp, jadi tidak berubah di tengah jalan.</span>
+        </a>
+      </div>
+      <p class="trust-note">Soal jaminan, jangan asal serahkan identitas. Tanyakan dulu di WhatsApp mekanismenya, KTP, SIM, atau KTM ditahan atau cukup dicatat, dan pilihan depositnya berapa. Admin jelaskan sebelum serah terima, kamu yang putuskan lanjut atau tidak.</p>
     </div>
   </section>
 
@@ -1531,7 +1568,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <p><span class="fc-label">Booking</span><br><a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">WhatsApp 0851-1733-1650</a></p>
         <p><span class="fc-label">Instagram</span><br><a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">@mygrillsurabaya</a></p>
         <p><span class="fc-label">Jam operasional</span><br>Buka setiap hari</p>
-        <p><span class="fc-label">Area layanan</span><br>Surabaya dan sekitarnya<br><a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a></p>
+        <p><span class="fc-label">Area layanan</span><br>Base di Tanah Kali Kedinding, Kenjeran. Melayani Surabaya dan sekitarnya.<br><a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a></p>
       </div>
     </div>
     <div class="foot-bottom">
