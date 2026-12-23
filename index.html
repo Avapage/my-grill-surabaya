@@ -1074,6 +1074,12 @@ footer .wrap{position:relative;z-index:1}
   .foot-bottom{padding-bottom:6.8rem}
   footer::before{font-size:3.4rem}
 }
+
+/* FOOTER3 nit fixes: amber sublabel, no stray nav underline, quieter wordmark */
+footer .brand small{color:var(--flame-light,#f2a541)}
+footer a::after{display:none!important}
+footer::before{-webkit-text-stroke-color:rgba(242,165,65,.10)}
+.foot-bottom{position:relative;z-index:1}
 </style>
 <script type="application/ld+json">
 {
