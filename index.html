@@ -1008,6 +1008,31 @@ header.scrolled{background:rgba(247,240,221,.74)!important}
 @supports not (backdrop-filter:blur(1px)){
   header{background:rgba(247,240,221,.95)!important}
 }
+
+/* GLASS3 owner: jelek gitu, lebih bagus. Cream glass over dark hero turned
+   muddy sage with weak contrast. Switch to dark green glass matching hero:
+   cream text, amber sublabel, flame accents. Premium over light sections too. */
+header{background:rgba(13,36,21,.58)!important;
+  backdrop-filter:blur(18px) saturate(1.4)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;
+  border-bottom:1px solid rgba(247,240,221,.14)!important;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+header.scrolled{background:rgba(13,36,21,.78)!important;
+  box-shadow:0 18px 44px -22px rgba(0,0,0,.65)}
+header .brand{color:#f7f0dd}
+header .brand small{color:var(--flame-light,#f2a541)}
+header .menu a{color:rgba(247,240,221,.88);opacity:1}
+header .menu a:hover{color:#fff}
+header .menu a.active{color:#fff}
+header .brand .logo{box-shadow:0 0 0 2px rgba(247,240,221,.25),0 6px 18px -6px rgba(0,0,0,.6)}
+@media(max-width:700px){
+  header .menu a{background:rgba(247,240,221,.10);border-color:rgba(247,240,221,.22);color:#f7f0dd}
+  header .menu a.active{background:linear-gradient(180deg,var(--flame-mid,#e06a1f),var(--flame-deep,#b23815));
+    border-color:rgba(247,240,221,.35);color:#fff}
+}
+@supports not (backdrop-filter:blur(1px)){
+  header{background:rgba(13,36,21,.96)!important}
+}
 </style>
 <script type="application/ld+json">
 {
