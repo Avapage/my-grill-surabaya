@@ -1103,6 +1103,38 @@ footer{background:#0a1e11!important;border-top:none!important}
 section,footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
 header{backdrop-filter:blur(14px) saturate(1.4)!important;
   -webkit-backdrop-filter:blur(14px) saturate(1.4)!important}
+
+/* AUDIT-FIX-20261224: floating button never covers calculator, faster first
+   paint motion, uncropped photos, clear step dividers, satuan item picker. */
+.float-wa.hero-hidden{transform:translateY(160%)!important;opacity:0;pointer-events:none}
+.hero-grid>*:first-child>*{animation-duration:.5s}
+h1 .line>span{animation-duration:.55s}
+h1 .line:nth-child(2)>span{animation-delay:.06s}
+.hero .lead{animation-duration:.45s;animation-delay:.08s}
+.hero-cta{animation-duration:.45s;animation-delay:.14s}
+.hero-points{animation-duration:.45s;animation-delay:.2s}
+.hero-card{animation-duration:.55s;animation-delay:.05s}
+.reveal{transition-duration:.45s,.45s}
+.hero-card .photo{aspect-ratio:453/297;object-fit:cover;object-position:center;
+  filter:saturate(1.03) contrast(1.03)}
+.card .photo{aspect-ratio:3/2!important;object-fit:cover;object-position:center!important;
+  filter:saturate(1.03) contrast(1.03)}
+@keyframes breath{from{transform:scale(1)}to{transform:scale(1.015)}}
+@media(hover:hover){.card:hover .photo{transform:scale(1.015)}}
+.steps .step{padding-right:1.7rem}
+.steps .step+.step{padding-left:2rem}
+.steps .step .num{margin-left:.15rem}
+@media(max-width:900px){
+  .steps .step:nth-child(3){padding-left:0}
+  .steps .step:nth-child(3) .num{margin-left:0}
+}
+.satuan-items{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.satuan-items button{border:1.5px solid rgba(23,56,36,.35);background:#fffdf8;color:var(--olive-950);
+  border-radius:999px;padding:.55rem .9rem;font:inherit;font-weight:700;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease}
+.satuan-items button:hover{border-color:var(--flame-deep);transform:translateY(-1px)}
+.satuan-items button[aria-pressed="true"]{background:var(--olive-950);border-color:var(--olive-950);color:#fff}
+.satuan-note{font-size:.86rem;color:var(--muted);margin:.7rem 0 0}
 </style>
 <script type="application/ld+json">
 {
@@ -1214,7 +1246,7 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
      "name": "Bisa sewa kompor portable atau grill pan saja?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Bisa. Kompor portable, grill pan, capitan, dan alat lain bisa disewa satuan tanpa ambil paket. Chat admin via WhatsApp, sebut alat dan tanggal sewanya."
+      "text": "Bisa. Semua alat bisa disewa satuan mulai Rp2.000 tanpa ambil paket, termasuk kompor portable, grill pan, dan capitan. Pilih alatnya di bagian Sewa Satuan, lalu chat admin untuk harga alat itu dan cek tanggal."
      }
     },
     {
@@ -1222,7 +1254,7 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
      "name": "Lokasinya di Surabaya mana?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "My Grill Surabaya melayani Surabaya dan sekitarnya, termasuk Surabaya Utara. Serah terima bisa diantar, COD, atau ambil sendiri sesuai kesepakatan dengan admin."
+      "text": "My Grill Surabaya melayani Surabaya dan sekitarnya, termasuk Surabaya Utara. Sebut lokasimu saat chat, admin cek bisa diantar, COD, atau lebih enak ambil sendiri, lalu titik serah terimanya disepakati sebelum booking final."
      }
     },
     {
@@ -1231,14 +1263,6 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Klik tombol booking di halaman ini. Kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Bisa sewa satuan saja?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Bisa. Semua alat bisa disewa satuan mulai Rp2.000, tidak wajib ambil paket."
      }
     },
     {
@@ -1259,10 +1283,10 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
     },
     {
      "@type": "Question",
-     "name": "Area layanannya di mana?",
+     "name": "Satu hari sewa dihitung bagaimana?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Surabaya dan sekitarnya. Sebut lokasimu saat chat, admin cek bisa diantar atau lebih enak ambil sendiri."
+      "text": "Harga paket berlaku per masa sewa, tambah hari dikenai tarif tambah hari paketnya. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal."
      }
     }
    ]
@@ -1374,7 +1398,7 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
           <span class="badge">Paling lengkap</span>
           <img class="photo" src="assets/sewa-alat-grill-surabaya-grill-mate.webp" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy" decoding="async">
           <h3>Grill Mate</h3>
-          <p class="sub">Paket andalan buat kumpul bareng teman dan keluarga.</p>
+          <p class="sub">Set makan untuk 2 orang, paket lebih lengkap tinggal bawa bahan.</p>
           <div class="big-price">Rp45.000 <small>/ sewa</small></div>
           <ul>
             <li>Kompor portable</li>
@@ -1398,11 +1422,23 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
   <section id="satuan" style="padding-top:0">
     <div class="wrap">
       <div class="note" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-        <div>
+        <div style="flex:1 1 520px">
           <h2 style="margin:0 0 6px">Butuh satuan aja? Bisa banget.</h2>
-          <p style="margin:0">Sewa satuan mulai Rp2.000. Langsung ke WhatsApp aja, sebut alat dan tanggal sewanya.</p>
+          <p style="margin:0">Pilih alatnya di bawah ini. Sewa satuan mulai Rp2.000, harga tiap alat dikonfirmasi admin sebelum booking final.</p>
+          <div class="satuan-items" role="group" aria-label="Pilih alat satuan">
+            <button type="button" data-satuan-item="kompor portable" aria-pressed="false">Kompor portable</button>
+            <button type="button" data-satuan-item="grill pan" aria-pressed="false">Grill pan</button>
+            <button type="button" data-satuan-item="Tokai gas" aria-pressed="false">Tokai gas</button>
+            <button type="button" data-satuan-item="capitan" aria-pressed="false">Capitan</button>
+            <button type="button" data-satuan-item="piring" aria-pressed="false">Piring</button>
+            <button type="button" data-satuan-item="mangkuk" aria-pressed="false">Mangkuk</button>
+            <button type="button" data-satuan-item="pisau" aria-pressed="false">Pisau</button>
+            <button type="button" data-satuan-item="kuas/spatula" aria-pressed="false">Kuas/spatula</button>
+            <button type="button" data-satuan-item="sumpit bambu" aria-pressed="false">Sumpit bambu</button>
+          </div>
+          <p class="satuan-note">Klik alatnya, tombol di samping langsung menyiapkan pesan WhatsApp untuk alat itu.</p>
         </div>
-        <a class="btn btn-primary" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Tanya Satuan via WhatsApp</a>
+        <a class="btn btn-primary" id="satuan-book" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Tanya Satuan via WhatsApp</a>
       </div>
     </div>
   </section>
@@ -1435,6 +1471,8 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
           <li><b>Kebersihan</b><span>Alat dikembalikan dalam keadaan bersih dan lengkap seperti saat diterima.</span></li>
           <li><b>Kerusakan</b><span>Alat hilang atau rusak jadi tanggung jawab penyewa, diganti sesuai nilai alat.</span></li>
           <li><b>Tambah hari</b><span>Mau perpanjang? Chat admin sebelum masa sewa habis buat cek jadwal berikutnya.</span></li>
+          <li><b>Ongkos antar</b><span>Kalau diantar, ongkosnya tergantung jarak dan dikonfirmasi admin sebelum booking final, jadi tidak ada biaya kejutan.</span></li>
+          <li><b>Keterlambatan</b><span>Kalau jadwal berubah, chat admin sebelum jam kembali yang disepakati. Perpanjangan mengikuti tarif tambah hari selama alat belum dibooking penyewa berikutnya.</span></li>
         </ul>
       </div>
       <div>
@@ -1443,13 +1481,12 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
           <h2>FAQ sewa alat grill Surabaya</h2>
         </div>
         <details><summary>Booking-nya bagaimana?</summary><div class="faq-body"><p>Klik tombol booking di halaman ini. Kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya.</p></div></details>
-        <details><summary>Bisa sewa satuan saja?</summary><div class="faq-body"><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000, tidak wajib ambil paket.</p></div></details>
         <details><summary>Bisa diantar?</summary><div class="faq-body"><p>Opsi serah terima ada diantar, COD, atau ambil sendiri. Ongkos antar tergantung jarak, tanya admin saat booking.</p></div></details>
         <details><summary>Kalau mau tambah hari?</summary><div class="faq-body"><p>Bisa selama alat belum dibooking penyewa berikutnya. Chat admin sebelum masa sewa berakhir.</p></div></details>
         <details><summary>Berapa harga sewa alat grill di Surabaya?</summary><div class="faq-body"><p>Paket Basic Rp35.000 dan Grill Mate Rp45.000 per sewa. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate.</p></div></details>
-        <details><summary>Bisa sewa kompor portable atau grill pan saja?</summary><div class="faq-body"><p>Bisa. Kompor portable, grill pan, capitan, dan alat lain bisa disewa satuan tanpa ambil paket. Chat admin via WhatsApp, sebut alat dan tanggal sewanya.</p></div></details>
-        <details><summary>Lokasinya di Surabaya mana?</summary><div class="faq-body"><p>My Grill Surabaya melayani Surabaya dan sekitarnya, termasuk Surabaya Utara. Serah terima bisa diantar, COD, atau ambil sendiri sesuai kesepakatan dengan admin.</p></div></details>
-        <details><summary>Area layanannya di mana?</summary><div class="faq-body"><p>Surabaya dan sekitarnya. Sebut lokasimu saat chat, admin cek bisa diantar atau lebih enak ambil sendiri.</p></div></details>
+        <details><summary>Bisa sewa kompor portable atau grill pan saja?</summary><div class="faq-body"><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000 tanpa ambil paket, termasuk kompor portable, grill pan, dan capitan. Pilih alatnya di bagian Sewa Satuan, lalu chat admin untuk harga alat itu dan cek tanggal.</p></div></details>
+        <details><summary>Satu hari sewa dihitung bagaimana?</summary><div class="faq-body"><p>Harga paket berlaku per masa sewa, tambah hari dikenai tarif tambah hari paketnya. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal.</p></div></details>
+        <details><summary>Lokasinya di Surabaya mana?</summary><div class="faq-body"><p>My Grill Surabaya melayani Surabaya dan sekitarnya, termasuk Surabaya Utara. Sebut lokasimu saat chat, admin cek bisa diantar, COD, atau lebih enak ambil sendiri, lalu titik serah terimanya disepakati sebelum booking final.</p></div></details>
       </div>
     </div>
   </section>
@@ -1499,7 +1536,7 @@ header{backdrop-filter:blur(14px) saturate(1.4)!important;
         <h3>Kontak</h3>
         <p><span class="fc-label">Booking</span><br><a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">WhatsApp 0851-1733-1650</a></p>
         <p><span class="fc-label">Instagram</span><br><a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">@mygrillsurabaya</a></p>
-        <p><span class="fc-label">Area layanan</span><br>Surabaya dan sekitarnya</p>
+        <p><span class="fc-label">Area layanan</span><br>Surabaya dan sekitarnya<br><a href="https://www.google.com/maps/search/?api=1&amp;query=My+Grill+Surabaya" target="_blank" rel="noopener">Cari My Grill Surabaya di Google Maps</a></p>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1540,7 +1577,7 @@ document.querySelectorAll("[data-booking]").forEach((a) => {
 
 // Motion: reveal on scroll plus subtle hero tilt.
 const revealEls = document.querySelectorAll(".sec-head, .card, .note, .step, .rules li, details, .cta");
-revealEls.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i % 4) * 70 + "ms"; });
+revealEls.forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = (i % 4) * 35 + "ms"; });
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
@@ -1583,7 +1620,17 @@ onScroll();
     noteEl.textContent=p.name+" "+fmt(p.base)+" per sewa. Tambah hari "+fmt(p.extra)+".";
     bookEl.textContent="Booking "+p.name;
     bookEl.setAttribute("data-paket",p.name);
-    if(WA_NUMBER)bookEl.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo, saya mau sewa "+p.name+".");
+    const waText=(pkg,dayCount,amount)=>"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
+    if(WA_NUMBER){
+      bookEl.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText(p,days,total));
+      document.querySelectorAll('.cards [data-paket]').forEach(a=>{
+        const key=a.getAttribute("data-paket")==="Paket Basic"?"basic":"mate";
+        const pkg=PKG[key],d=key===cur?days:1,amount=pkg.base+(d-1)*pkg.extra;
+        a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText(pkg,d,amount));
+      });
+      const mobileBook=document.querySelector(".mobile-bar a[data-booking]");
+      if(mobileBook)mobileBook.href=bookEl.href;
+    }
     document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.calcPkg===cur)));
     document.querySelectorAll(".price-row").forEach((r,i)=>r.classList.toggle("selected",(cur==="basic"&&i===0)||(cur==="mate"&&i===1)));
     if(animate&&totalEl.animate)totalEl.animate([{transform:"translateY(6px)",opacity:.3},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"});
@@ -1621,8 +1668,16 @@ onScroll();
   secs.forEach(s=>spy.observe(s));
   const bar=document.querySelector(".mobile-bar");
   const floatBtn=document.querySelector(".float-wa");
-  if(bar||floatBtn){const onB=()=>bar.classList.toggle("show",window.scrollY>520);
-    window.addEventListener("scroll",onB,{passive:true});onB();}
+  if(bar||floatBtn){const heroEl=document.querySelector(".hero");
+    const onB=()=>{
+      bar&&bar.classList.toggle("show",window.scrollY>520);
+      if(floatBtn){
+        const heroBottom=heroEl?heroEl.getBoundingClientRect().bottom:0;
+        floatBtn.classList.toggle("hero-hidden",heroBottom>window.innerHeight-150);
+      }
+    };
+    window.addEventListener("scroll",onB,{passive:true});
+    window.addEventListener("resize",onB,{passive:true});onB();}
   document.querySelectorAll("details").forEach(d=>{
     const body=d.querySelector(".faq-body");if(!body)return;
     d.addEventListener("toggle",()=>{if(d.open&&body.animate)
@@ -1864,6 +1919,20 @@ onScroll();
       const head=t&&t.querySelector(".sec-head");
       if(!head) return;
       setTimeout(()=>{head.classList.remove("flash");void head.offsetWidth;head.classList.add("flash");},650);
+    });
+  });
+  // 6) Satuan item picker prepares the exact WhatsApp question.
+  const satuanBook=document.getElementById("satuan-book");
+  document.querySelectorAll("[data-satuan-item]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const item=btn.dataset.satuanItem;
+      document.querySelectorAll("[data-satuan-item]").forEach(b=>
+        b.setAttribute("aria-pressed",String(b===btn)));
+      if(satuanBook&&WA_NUMBER){
+        satuanBook.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(
+          "Halo, saya mau tanya sewa satuan "+item+". Berapa harganya dan tersedia di tanggal berapa?");
+        satuanBook.textContent="Tanya "+item+" via WhatsApp";
+      }
     });
   });
 })();
