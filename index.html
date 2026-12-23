@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sewa Alat Grill Surabaya Mulai Rp2.000 | My Grill Surabaya</title>
 <meta name="description" content="Sewa alat grill Surabaya mulai Rp2.000. Tersedia Paket Basic Rp35.000, Grill Mate Rp45.000, serta sewa alat satuan. Booking mudah via WhatsApp.">
 <meta name="theme-color" content="#12351f">
@@ -526,6 +526,29 @@ details[open] summary::after{content:"+";transform:rotate(45deg)}
 
 .hero-seal{animation:none}
 .brand:hover .logo{transform:none}
+
+/* DESIGN SKILLS PASS 2026-12-23: frontend-design direction, emil motion rules,
+   better-typography, better-colors, better-ui, better-accessibility, mobile-native,
+   animation-performance. Research: DESIGN-SKILLS-RESEARCH.md */
+:root{--ease:cubic-bezier(.23,1,.32,1)}
+body{touch-action:manipulation}
+header{backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3)}
+.hero-card{animation-duration:.6s;animation-delay:.14s;will-change:auto}
+.btn{will-change:auto;transition:transform .16s var(--ease),box-shadow .25s,background .25s}
+.calc-pkgs button{transition:background .16s var(--ease),color .16s,border-color .16s,box-shadow .25s,transform .12s var(--ease)}
+.stepper button{transition:background .16s,transform .12s var(--ease)}
+.price-row .price,.big-price,.calc-total b,.hero-points b,.mb-price b{font-variant-numeric:tabular-nums}
+.price-row .price{color:var(--flame-deep)}
+.cta{background:radial-gradient(640px 340px at 88% -25%,rgba(242,165,65,.4),transparent 60%),
+  linear-gradient(150deg,var(--flame-deep),#962f10 55%,var(--flame-darkest))}
+.photo{outline:1px solid oklch(0 0 0/.1);outline-offset:-1px}
+.card,.step,.rules li,details{transition:transform .3s var(--ease),border-color .25s,box-shadow .3s var(--ease)}
+@media(hover:none){.card:hover,.step:hover,.rules li:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+  .hero::before{display:none}
+  .reveal{transition:opacity .3s ease}
+}
 </style>
 <script type="application/ld+json">
 {
