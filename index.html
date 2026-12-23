@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Grill Surabaya">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="My Grill Surabaya: Grill-an seru, tanpa ribet.">
+<meta property="og:title" content="My Grill Surabaya: Grill-an <span class="hl">seru</span>, tanpa ribet.">
 <meta property="og:description" content="Sewa alat mulai Rp2.000 atau paket mulai Rp35.000. Pilih kebutuhanmu dan booking lewat WhatsApp.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="My Grill Surabaya">
@@ -279,6 +279,150 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
 .brand .logo{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 4px 14px rgba(16,40,26,.22);transition:transform .35s ease}
 .brand:hover .logo{transform:rotate(-4deg) scale(1.06)}
 @media(max-width:700px){.brand .logo{width:42px;height:42px}}
+
+/* OVERHAUL 2026-12-23: modern motion interactive.
+   Skills applied: ui-ux-pro-max, motion-design, emilkowalski-motion, premium-web-design,
+   impeccable-design-polish, frontend-a11y, responsive-design, design-taste-frontend.
+   Direction: roast-level packaging (flame tells the level) fused with modern product motion. */
+:root{--flame-light:#f2a541;--flame-mid:#e06a1f;--flame-deep:#b23815;--flame-darkest:#7e2408;
+  --paper:#f7f0dd;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(rgba(23,56,36,.05) 1px,transparent 1.4px) 0 0/22px 22px,linear-gradient(180deg,var(--paper),#faf7f0 380px)}
+::selection{background:var(--flame-mid);color:#fff}
+header{background:rgba(247,240,221,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
+  border-bottom:1px solid rgba(23,56,36,.14)}
+nav a{position:relative;padding:.35rem 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;height:2.5px;width:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--flame-light),var(--flame-deep));transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
+.hero{background:radial-gradient(1000px 520px at 88% -12%,rgba(224,106,31,.5),transparent 62%),
+  radial-gradient(760px 460px at -5% 112%,rgba(242,165,65,.24),transparent 60%),
+  linear-gradient(160deg,#0a1e11,var(--olive-900) 55%,#1e3d26);border-bottom:6px solid var(--flame-deep);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(520px 300px at var(--mx,72%) var(--my,18%),rgba(242,165,65,.22),transparent 65%);
+  transition:opacity .4s}
+.hero-grid{position:relative}
+.hero-seal{position:absolute;right:-6px;top:22px;width:116px;height:116px;border-radius:50%;z-index:2;
+  box-shadow:0 20px 44px rgba(0,0,0,.42);animation:sealspin 28s linear infinite}
+@keyframes sealspin{to{transform:rotate(360deg)}}
+.eyebrow{border:1.5px dashed rgba(242,165,65,.8);background:rgba(242,165,65,.08);text-transform:uppercase;letter-spacing:.13em;font-size:.74rem}
+h1 .hl{background:linear-gradient(92deg,var(--flame-light),var(--flame-mid) 55%,#ff7a3c);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-card{background:linear-gradient(180deg,#fffdf4,var(--paper));color:var(--ink);border:2px solid var(--olive-950);
+  border-radius:20px;outline:1.5px dashed rgba(23,56,36,.5);outline-offset:-9px;padding:1.75rem;
+  box-shadow:0 34px 70px rgba(0,0,0,.38)}
+.hero-card h2{color:var(--olive-950);text-transform:uppercase;letter-spacing:.1em;font-size:.92rem;
+  border-bottom:2px solid var(--olive-950);padding-bottom:.55rem}
+.price-row{background:transparent;border:none;border-bottom:1.5px dashed rgba(23,56,36,.38);border-radius:0;padding:.8rem .15rem;margin:0;cursor:pointer;transition:background .3s,padding-left .3s var(--ease)}
+.price-row:hover,.price-row.selected{background:rgba(242,165,65,.16);padding-left:.55rem}
+.price-row .desc{color:var(--muted)}
+.price-row .price{color:var(--flame-mid)}
+.price-row.level-deep .price{color:var(--flame-darkest)}
+.calc{margin-top:1.05rem;background:#fffdf8;border:1.5px solid rgba(23,56,36,.3);border-radius:16px;padding:1rem}
+.calc-title{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--flame-deep);margin-bottom:.7rem}
+.calc-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.calc-pkgs{display:flex;gap:.45rem}
+.calc-pkgs button{border:1.5px solid rgba(23,56,36,.35);background:#fff;color:var(--olive-950);border-radius:999px;
+  padding:.5rem .95rem;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;min-height:44px;
+  transition:all .3s var(--ease)}
+.calc-pkgs button[aria-pressed="true"]{background:linear-gradient(180deg,var(--flame-mid),var(--flame-deep));color:#fff;border-color:var(--flame-darkest);
+  box-shadow:0 8px 20px rgba(178,56,21,.35)}
+.stepper{display:flex;align-items:center;gap:.55rem}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(23,56,36,.35);background:#fff;
+  font-size:1.15rem;font-weight:800;color:var(--olive-950);cursor:pointer;transition:all .25s var(--ease)}
+.stepper button:hover{background:var(--paper);transform:scale(1.08)}
+.stepper button:active{transform:scale(.94)}
+.stepper b{min-width:5.2rem;text-align:center;font-size:.95rem}
+.calc-total{display:flex;align-items:baseline;justify-content:space-between;margin-top:.9rem;padding-top:.8rem;
+  border-top:1.5px dashed rgba(23,56,36,.35)}
+.calc-total span{font-size:.85rem;color:var(--muted);font-weight:700}
+.calc-total b{font-family:Fraunces,serif;font-size:1.7rem;color:var(--flame-deep);letter-spacing:-.02em}
+.calc-note{font-size:.78rem;color:var(--muted);margin:.35rem 0 0}
+.calc .btn{width:100%;justify-content:center;margin-top:.85rem}
+.marquee{background:linear-gradient(90deg,var(--flame-deep),var(--flame-mid),var(--flame-deep));color:#fff3df;border-bottom:3px solid var(--olive-950)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track i{color:var(--flame-light)}
+.sec-head .tag{border:1.5px dashed var(--flame-deep);color:var(--flame-deep);background:rgba(255,253,248,.7);
+  padding:.34rem .85rem;border-radius:999px;transform:rotate(-1.2deg)}
+.sec-head .tag::before{display:none}
+.card{border:2px solid var(--olive-950);border-radius:20px;outline:1.5px dashed rgba(23,56,36,.45);outline-offset:-9px;
+  padding:2.1rem;background:linear-gradient(180deg,#fffdf4,var(--paper));position:relative;overflow:hidden;
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;z-index:1;
+  background:linear-gradient(90deg,var(--flame-light),var(--flame-mid))}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s;
+  background:radial-gradient(420px 260px at var(--cx,50%) var(--cy,0%),rgba(242,165,65,.2),transparent 65%)}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(23,56,36,.22)}
+.card:hover::after{opacity:1}
+.card.featured{background:linear-gradient(180deg,#183a25,#0b2013);outline-color:rgba(242,165,65,.5)}
+.card.featured::before{background:linear-gradient(90deg,var(--flame-mid),var(--flame-deep),var(--flame-darkest))}
+.badge{background:var(--flame-deep);color:#fff3df;border:1.5px dashed rgba(255,243,223,.85);transform:rotate(2deg);z-index:2}
+.flame-meter{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 1rem;font-size:.73rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.flame-meter .bars{display:flex;gap:4px}
+.flame-meter .bars i{width:27px;height:7px;border-radius:99px;background:rgba(23,56,36,.16);transform-origin:left}
+.flame-meter.light{color:var(--flame-mid)}
+.flame-meter.light .bars i:nth-child(-n+2){background:linear-gradient(90deg,var(--flame-light),var(--flame-mid))}
+.flame-meter.deep{color:var(--flame-light)}
+.flame-meter.deep .bars i{background:rgba(255,243,223,.22)}
+.flame-meter.deep .bars i:nth-child(-n+4){background:linear-gradient(90deg,var(--flame-mid),var(--flame-deep))}
+.card.in .flame-meter .bars i{animation:barin .7s var(--ease) both}
+.card.in .flame-meter .bars i:nth-child(2){animation-delay:.09s}
+.card.in .flame-meter .bars i:nth-child(3){animation-delay:.18s}
+.card.in .flame-meter .bars i:nth-child(4){animation-delay:.27s}
+@keyframes barin{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.card .big-price{color:var(--flame-deep)}
+.card.featured .big-price{color:var(--flame-light)}
+.card ul li{transition:transform .3s var(--ease)}
+.card ul li:hover{transform:translateX(5px)}
+.note{background:var(--paper);border:2px dashed var(--flame-mid);border-radius:20px}
+.step,.rules li,details{border:1.5px solid rgba(23,56,36,.32);border-radius:16px;background:rgba(255,253,244,.9);
+  transition:transform .45s var(--ease),border-color .3s,box-shadow .45s var(--ease)}
+.step:hover,.rules li:hover{transform:translateY(-4px);border-color:var(--flame-mid);box-shadow:0 16px 34px rgba(23,56,36,.14)}
+.step .num{background:transparent;border:2px dashed var(--flame-deep);color:var(--flame-deep)}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";float:right;font-size:1.3rem;font-weight:400;color:var(--flame-deep);transition:transform .4s var(--ease)}
+details[open]{border-color:var(--flame-mid)}
+details[open] summary::after{transform:rotate(45deg)}
+details .faq-body{overflow:hidden}
+.cta{background:radial-gradient(640px 340px at 88% -25%,rgba(242,165,65,.55),transparent 60%),
+  linear-gradient(150deg,var(--flame-mid),var(--flame-deep) 55%,var(--flame-darkest));
+  border:2px solid var(--olive-950);outline:1.5px dashed rgba(255,243,223,.6);outline-offset:-10px;border-radius:22px}
+.btn{transition:transform .35s var(--ease),box-shadow .35s,background .3s;will-change:transform}
+.btn-primary{background:linear-gradient(180deg,var(--flame-mid),var(--flame-deep));border:1.5px solid rgba(126,36,8,.55);
+  box-shadow:0 12px 26px rgba(178,56,21,.38)}
+.btn-primary:hover{background:linear-gradient(180deg,var(--flame-deep),var(--flame-darkest));transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+footer{background:#0a1e11;border-top:6px solid var(--flame-deep)}
+.mobile-bar{display:none}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.hero-seal{width:84px;height:84px;top:14px;right:2px}}
+@media(max-width:700px){
+  .hero-seal{display:none}
+  .card{padding:1.55rem}
+  .hero-card{padding:1.3rem}
+  .calc-row{flex-direction:column;align-items:stretch}
+  .calc-pkgs button{flex:1}
+  .stepper{justify-content:center}
+  .float-wa{display:none}
+  .mobile-bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;
+    align-items:center;gap:.8rem;background:rgba(10,30,17,.94);backdrop-filter:blur(12px);color:#fff7e8;
+    border:1.5px solid rgba(242,165,65,.55);border-radius:18px;padding:.65rem .65rem .65rem 1.05rem;
+    box-shadow:0 22px 48px rgba(0,0,0,.4);transform:translateY(140%);transition:transform .6s var(--ease)}
+  .mobile-bar.show{transform:none}
+  .mobile-bar .mb-price{line-height:1.15}
+  .mobile-bar .mb-price b{display:block;font-family:Fraunces,serif;font-size:1.12rem;color:var(--flame-light)}
+  .mobile-bar .mb-price span{font-size:.72rem;opacity:.85}
+  .mobile-bar a{margin-left:auto;background:linear-gradient(180deg,#2fbf71,#1da851);color:#fff;font-weight:800;
+    text-decoration:none;border-radius:13px;padding:.85rem 1.15rem;min-height:48px;display:flex;align-items:center}
+  body{padding-bottom:86px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-seal,.marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -402,6 +546,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
 <main>
   <div class="hero">
     <div class="wrap hero-grid">
+      <img class="hero-seal" src="assets/logo.webp" alt="" aria-hidden="true" width="116" height="116">
       <div>
         <span class="eyebrow">Sewa alat grill di Surabaya, mulai Rp2.000</span>
         <h1>Sewa alat grill Surabaya.<br><span class="hl">Grill-an seru,</span> tanpa ribet.</h1>
@@ -419,17 +564,34 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
       <div class="hero-card" aria-label="Ringkasan harga">
         <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297">
         <h2>Pilihan paling dicari</h2>
-        <div class="price-row">
+        <div class="price-row level-light" role="button" tabindex="0" aria-label="Pilih Paket Basic">
           <div><div class="name">Paket Basic</div><div class="desc">Perlengkapan inti buat grill-an simpel</div></div>
           <div class="price">Rp35.000 <small>/ sewa</small></div>
         </div>
-        <div class="price-row">
+        <div class="price-row level-deep" role="button" tabindex="0" aria-label="Pilih Grill Mate">
           <div><div class="name">Grill Mate</div><div class="desc">Paket lebih lengkap, tinggal bawa bahan</div></div>
           <div class="price">Rp45.000 <small>/ sewa</small></div>
         </div>
         <div class="price-row" style="margin-bottom:0">
           <div><div class="name">Sewa Satuan</div><div class="desc">Ambil yang kurang saja</div></div>
           <div class="price">Rp2.000 <small>mulai</small></div>
+        </div>
+        <div class="calc" aria-label="Hitung estimasi sewa">
+          <div class="calc-title">Hitung estimasi</div>
+          <div class="calc-row">
+            <div class="calc-pkgs" role="group" aria-label="Pilih paket">
+              <button type="button" data-calc-pkg="basic" aria-pressed="false">Basic</button>
+              <button type="button" data-calc-pkg="mate" aria-pressed="true">Grill Mate</button>
+            </div>
+            <div class="stepper">
+              <button type="button" data-days="-1" aria-label="Kurangi hari">-</button>
+              <b><span id="calc-days">1</span> hari</b>
+              <button type="button" data-days="1" aria-label="Tambah hari">+</button>
+            </div>
+          </div>
+          <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
+          <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per sewa. Tambah hari Rp15.000.</p>
+          <a class="btn btn-primary" id="calc-book" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
         </div>
       </div>
     </div>
@@ -448,6 +610,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
         <article class="card">
           <img class="photo" src="assets/paket-basic.jpg" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy">
           <h3>Paket Basic</h3>
+          <div class="flame-meter light"><span>Level api</span><span class="bars"><i></i><i></i><i></i><i></i></span><span>Simpel</span></div>
           <p class="sub">Buat grill-an simpel berdua atau bertiga.</p>
           <div class="big-price">Rp35.000 <small>/ sewa</small></div>
           <ul>
@@ -464,6 +627,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
           <span class="badge">Paling lengkap</span>
           <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy">
           <h3>Grill Mate</h3>
+          <div class="flame-meter deep"><span>Level api</span><span class="bars"><i></i><i></i><i></i><i></i></span><span>Paling lengkap</span></div>
           <p class="sub">Paket andalan buat kumpul bareng teman dan keluarga.</p>
           <div class="big-price">Rp45.000 <small>/ sewa</small></div>
           <ul>
@@ -531,11 +695,11 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
           <span class="tag">FAQ</span>
           <h2>Sering ditanyakan</h2>
         </div>
-        <details><summary>Booking-nya bagaimana?</summary><p>Klik tombol booking di halaman ini. Kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya.</p></details>
-        <details><summary>Bisa sewa satuan saja?</summary><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000, tidak wajib ambil paket.</p></details>
-        <details><summary>Bisa diantar?</summary><p>Opsi serah terima ada diantar, COD, atau ambil sendiri. Ongkos antar tergantung jarak, tanya admin saat booking.</p></details>
-        <details><summary>Kalau mau tambah hari?</summary><p>Bisa selama alat belum dibooking penyewa berikutnya. Chat admin sebelum masa sewa berakhir.</p></details>
-        <details><summary>Area layanannya di mana?</summary><p>Surabaya dan sekitarnya. Sebut lokasimu saat chat, admin cek bisa diantar atau lebih enak ambil sendiri.</p></details>
+        <details><summary>Booking-nya bagaimana?</summary><div class="faq-body"><p>Klik tombol booking di halaman ini. Kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya.</p></div></details>
+        <details><summary>Bisa sewa satuan saja?</summary><div class="faq-body"><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000, tidak wajib ambil paket.</p></div></details>
+        <details><summary>Bisa diantar?</summary><div class="faq-body"><p>Opsi serah terima ada diantar, COD, atau ambil sendiri. Ongkos antar tergantung jarak, tanya admin saat booking.</p></div></details>
+        <details><summary>Kalau mau tambah hari?</summary><div class="faq-body"><p>Bisa selama alat belum dibooking penyewa berikutnya. Chat admin sebelum masa sewa berakhir.</p></div></details>
+        <details><summary>Area layanannya di mana?</summary><div class="faq-body"><p>Surabaya dan sekitarnya. Sebut lokasimu saat chat, admin cek bisa diantar atau lebih enak ambil sendiri.</p></div></details>
       </div>
     </div>
   </section>
@@ -571,6 +735,11 @@ header.scrolled{box-shadow:0 10px 30px rgba(16,40,26,.12)}
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
   Booking
 </a>
+
+<div class="mobile-bar" aria-label="Booking cepat">
+  <div class="mb-price"><b>Mulai Rp35.000</b><span>Paket Basic, Surabaya</span></div>
+  <a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking</a>
+</div>
 
 <script>
 // Isi nomor WhatsApp admin di sini, format 62xxxxxxxxxxx. Kosong = tombol booking ke Instagram.
@@ -621,6 +790,65 @@ const onScroll = () => {
 };
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// Overhaul interactions: calculator, spotlight, magnetic buttons, nav spy, mobile bar, counters.
+(function(){
+  const PKG={basic:{name:"Paket Basic",base:35000,extra:10000},
+             mate:{name:"Grill Mate",base:45000,extra:15000}};
+  let cur="mate",days=1;
+  const fmt=n=>"Rp"+n.toLocaleString("id-ID");
+  const totalEl=document.getElementById("calc-total"),daysEl=document.getElementById("calc-days"),
+        noteEl=document.getElementById("calc-note"),bookEl=document.getElementById("calc-book");
+  function renderCalc(animate){
+    const p=PKG[cur],total=p.base+(days-1)*p.extra;
+    daysEl.textContent=days;
+    noteEl.textContent=p.name+" "+fmt(p.base)+" per sewa. Tambah hari "+fmt(p.extra)+".";
+    bookEl.textContent="Booking "+p.name;
+    bookEl.setAttribute("data-paket",p.name);
+    if(WA_NUMBER)bookEl.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo, saya mau sewa "+p.name+".");
+    document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.calcPkg===cur)));
+    document.querySelectorAll(".price-row").forEach((r,i)=>r.classList.toggle("selected",(cur==="basic"&&i===0)||(cur==="mate"&&i===1)));
+    if(animate&&totalEl.animate)totalEl.animate([{transform:"translateY(6px)",opacity:.3},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"});
+    const from=parseInt(totalEl.dataset.v||total,10),t0=performance.now();
+    (function tick(t){const k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);
+      totalEl.textContent=fmt(Math.round(from+(total-from)*e));
+      if(k<1)requestAnimationFrame(tick);else totalEl.dataset.v=total;})(t0);
+  }
+  document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.calcPkg;renderCalc(true);}));
+  document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{
+    days=Math.max(1,Math.min(30,days+parseInt(b.dataset.days,10)));renderCalc(true);}));
+  document.querySelectorAll(".price-row").forEach((r,i)=>{if(i<2)r.addEventListener("click",()=>{cur=i===0?"basic":"mate";renderCalc(true);});});
+  if(totalEl)renderCalc(false);
+
+  const fine=window.matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches;
+  if(fine){
+    const hero=document.querySelector(".hero");
+    hero&&hero.addEventListener("mousemove",e=>{const r=hero.getBoundingClientRect();
+      hero.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");
+      hero.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");});
+    document.querySelectorAll(".card").forEach(c=>c.addEventListener("mousemove",e=>{
+      const r=c.getBoundingClientRect();
+      c.style.setProperty("--cx",((e.clientX-r.left)/r.width*100)+"%");
+      c.style.setProperty("--cy",((e.clientY-r.top)/r.height*100)+"%");}));
+    document.querySelectorAll(".btn-primary,.btn-light").forEach(b=>{
+      b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();
+        b.style.transform="translate("+((e.clientX-r.left)/r.width-.5)*7+"px,"+(((e.clientY-r.top)/r.height-.5)*5-2)+"px)";});
+      b.addEventListener("mouseleave",()=>{b.style.transform="";});});
+  }
+  const secs=["paket","satuan","cara-sewa","faq"].map(id=>document.getElementById(id)).filter(Boolean);
+  const links={};document.querySelectorAll("nav a").forEach(a=>{links[a.getAttribute("href")] = a;});
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+    Object.values(links).forEach(a=>a.classList.remove("active"));
+    const a=links["#"+e.target.id];a&&a.classList.add("active");}}),{rootMargin:"-38% 0px -55% 0px"});
+  secs.forEach(s=>spy.observe(s));
+  const bar=document.querySelector(".mobile-bar");
+  if(bar){const onB=()=>bar.classList.toggle("show",window.scrollY>520);
+    window.addEventListener("scroll",onB,{passive:true});onB();}
+  document.querySelectorAll("details").forEach(d=>{
+    const body=d.querySelector(".faq-body");if(!body)return;
+    d.addEventListener("toggle",()=>{if(d.open&&body.animate)
+      body.animate([{height:"0px",opacity:0},{height:body.scrollHeight+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});});});
+})();
 </script>
 </body>
 </html>
