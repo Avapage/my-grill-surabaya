@@ -839,6 +839,12 @@ footer{background:
   #paket::before{font-size:5.2rem}
 }
 @media(prefers-reduced-motion:reduce){body::before{opacity:.03}}
+
+/* BG5FIX seam: vertical ruled paper only, phase continuous across sections */
+#paket,#paket+section,#satuan{background:
+  repeating-linear-gradient(90deg,rgba(18,53,31,.055) 0 1px,transparent 1px 28px),
+  radial-gradient(rgba(178,56,21,.07) 1px,transparent 1.6px) 0 0/28px 28px,
+  #f7efda!important}
 </style>
 <script type="application/ld+json">
 {
