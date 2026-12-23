@@ -1033,6 +1033,47 @@ header .brand .logo{box-shadow:0 0 0 2px rgba(247,240,221,.25),0 6px 18px -6px r
 @supports not (backdrop-filter:blur(1px)){
   header{background:rgba(13,36,21,.96)!important}
 }
+
+/* FOOTER2 owner: bawah kosong dan monoton. Rich informative footer:
+   brand + chips, package price list with booking links, nav, contact,
+   bottom bar, glow blobs, giant outline wordmark. No dead padding. */
+footer{position:relative;overflow:hidden;padding:3.2rem 0 0!important}
+footer::before{content:"GRILL CHILL REPEAT";position:absolute;left:50%;bottom:-.32em;
+  transform:translateX(-50%);font-family:Fraunces,Georgia,serif;font-weight:900;
+  font-size:clamp(3rem,9vw,7.5rem);letter-spacing:.04em;white-space:nowrap;
+  color:transparent;-webkit-text-stroke:1.5px rgba(242,165,65,.16);pointer-events:none}
+footer .wrap{position:relative;z-index:1}
+.foot{display:grid;grid-template-columns:1.5fr 1.1fr .8fr 1fr;gap:2.4rem}
+.foot h3{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--flame-light,#f2a541);margin:0 0 1rem;font-weight:800}
+.foot-desc{max-width:21rem;margin:.95rem 0 1.1rem;line-height:1.65;color:rgba(247,240,221,.82)}
+.foot-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.foot-chips span{border:1px solid rgba(247,240,221,.25);border-radius:999px;
+  padding:.38rem .8rem;font-size:.8rem;font-weight:700;color:#f7f0dd;
+  background:rgba(247,240,221,.06)}
+.foot-price{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  padding:.62rem 0;border-bottom:1px dashed rgba(247,240,221,.18);text-decoration:none}
+.foot-price:first-of-type{padding-top:0}
+.foot-price b{color:#f7f0dd;font-weight:700}
+.foot-price small{display:block;color:rgba(247,240,221,.62);font-weight:500;margin-top:.15rem}
+.foot-price .fp{font-family:Fraunces,Georgia,serif;font-size:1.12rem;color:var(--flame-light,#f2a541);
+  white-space:nowrap;font-weight:800}
+.foot-price:hover b{color:var(--flame-light,#f2a541)}
+.foot-nav a{display:block;padding:.42rem 0;color:rgba(247,240,221,.88);text-decoration:none;font-weight:600}
+.foot-nav a:hover{color:var(--flame-light,#f2a541);transform:translateX(4px)}
+.foot-nav a{transition:color .25s ease,transform .25s ease}
+.foot-contact p{margin:0 0 1rem;line-height:1.55}
+.foot-bottom{margin-top:2.6rem;border-top:1px solid rgba(247,240,221,.14);
+  padding:1.15rem 0 1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.85rem;color:rgba(247,240,221,.66)}
+.foot-bottom b{color:#f7f0dd}
+@media(max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+  footer{padding-top:2.4rem!important}
+  .foot{grid-template-columns:1fr;gap:1.9rem}
+  .foot-bottom{padding-bottom:6.8rem}
+  footer::before{font-size:3.4rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1346,18 +1387,39 @@ header .brand .logo{box-shadow:0 0 0 2px rgba(247,240,221,.25),0 6px 18px -6px r
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div>
-      <a class="brand" href="#"><img class="logo" src="assets/logo.webp" alt="Logo My Grill Surabaya" width="46" height="46"><span>My Grill Surabaya<small>Sewa Alat Grill</small></span></a>
-      <p style="max-width:22rem;margin:.9rem 0 0">Sewa alat grill di Surabaya. Paket mulai Rp35.000, satuan mulai Rp2.000.</p>
-    </div>
-    <div>
-      <p style="margin:0 0 .5rem"><a href="#paket">Paket</a> &middot; <a href="#satuan">Satuan</a> &middot; <a href="#cara-sewa">Cara Sewa</a> &middot; <a href="#faq">FAQ</a></p>
+  <div class="css-glow" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#"><img class="logo" src="assets/logo.webp" alt="Logo My Grill Surabaya" width="46" height="46"><span>My Grill Surabaya<small>Sewa Alat Grill</small></span></a>
+        <p class="foot-desc">Sewa alat grill di Surabaya buat BBQ-an di rumah, kos, apartemen, atau piknik. Paket lengkap atau satuan, booking lewat WhatsApp.</p>
+        <div class="foot-chips"><span>Paket mulai Rp35.000</span><span>Satuan mulai Rp2.000</span><span>Surabaya dan sekitarnya</span></div>
+      </div>
+      <div>
+        <h3>Paket dan Harga</h3>
+        <a class="foot-price" data-booking data-paket="Paket Basic" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Paket Basic</b><small>Kompor, grill pan, gas, capitan</small></span><span class="fp">Rp35.000</span></a>
+        <a class="foot-price" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Grill Mate</b><small>Set lengkap plus piring dan mangkuk</small></span><span class="fp">Rp45.000</span></a>
+        <a class="foot-price" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Sewa Satuan</b><small>Ambil alat yang dibutuhkan saja</small></span><span class="fp">Rp2.000</span></a>
+      </div>
+      <div>
+        <h3>Jelajahi</h3>
+        <nav class="foot-nav" aria-label="Footer">
+          <a href="#paket">Paket dan Harga</a>
+          <a href="#satuan">Sewa Satuan</a>
+          <a href="#cara-sewa">Cara Sewa</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
       <div class="foot-contact">
+        <h3>Kontak</h3>
         <p><span class="fc-label">Booking</span><br><a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">WhatsApp 0851-1733-1650</a></p>
         <p><span class="fc-label">Instagram</span><br><a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">@mygrillsurabaya</a></p>
         <p><span class="fc-label">Area layanan</span><br>Surabaya dan sekitarnya</p>
       </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 <b>My Grill Surabaya</b>. Grill, chill, repeat.</span>
+      <span>Tambah hari: Basic Rp10.000, Grill Mate Rp15.000.</span>
     </div>
   </div>
 </footer>
