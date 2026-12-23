@@ -667,6 +667,40 @@ details{border-radius:6px;box-shadow:6px 6px 0 rgba(13,36,21,.12)}
 .foot-contact p{margin:0 0 .45rem}
 .foot-contact .fc-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--flame-light);font-weight:800}
 @media(max-width:700px){.hero-seal{display:none}}
+
+/* BG BEAUTY PASS: printed paper, not glow.
+   Graph grid on cream, pinstripe ink on hero, giant outlined SURABAYA watermark,
+   halftone fade at hero base, alternating paper bands with ink rules. */
+body{background:
+  radial-gradient(rgba(178,56,21,.05) 1px,transparent 1.5px) 0 0/26px 26px,
+  linear-gradient(180deg,#f8f1de,#f5ecd6)}
+.hero{position:relative;background:
+  repeating-linear-gradient(115deg,rgba(247,240,221,.028) 0 2px,transparent 2px 14px),
+  linear-gradient(165deg,#102b19,#0d2415 58%,#0a1e11)}
+.hero::after{display:block!important;content:"SURABAYA";position:absolute;left:50%;bottom:-.32em;
+  transform:translateX(-50%);font-family:Fraunces,serif;font-weight:800;font-size:clamp(5rem,15.5vw,13.5rem);
+  letter-spacing:.06em;line-height:1;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:1.5px rgba(242,165,65,.20);pointer-events:none;z-index:0}
+.hero-grid{z-index:1}
+.hero .wrap{position:relative;z-index:1}
+#paket{background:
+  linear-gradient(rgba(23,56,36,.055) 1px,transparent 1px) 0 0/100% 34px,
+  linear-gradient(90deg,rgba(23,56,36,.055) 1px,transparent 1px) 0 0/34px 100%,
+  #f8f1de}
+#cara-sewa{background:
+  radial-gradient(rgba(178,56,21,.07) 1.2px,transparent 1.8px) 0 0/24px 24px,
+  #efe2c4!important;border-top:2px solid var(--olive-950);border-bottom:2px solid var(--olive-950)}
+#faq{background:linear-gradient(180deg,#f8f1de,#f3e8cd)}
+.marquee{background:
+  repeating-linear-gradient(-45deg,rgba(242,165,65,.14) 0 10px,transparent 10px 20px),
+  #0d2415}
+footer{background:
+  repeating-linear-gradient(115deg,rgba(247,240,221,.03) 0 2px,transparent 2px 14px),
+  #0a1e11}
+@media(max-width:700px){
+  .hero::after{font-size:4.6rem;-webkit-text-stroke-width:1px;bottom:-.28em}
+  #paket{background-size:100% 28px,28px 100%,auto}
+}
 </style>
 <script type="application/ld+json">
 {
