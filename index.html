@@ -732,6 +732,46 @@ body{background:linear-gradient(180deg,#f8f1de,#f5ecd6)}
 @media(max-width:700px){
   #paket,#paket+section,#satuan{background-size:100% 28px,28px 100%,auto}
 }
+
+/* ANIM PASS: real motion, editorial not gimmick. Transform and opacity only,
+   ease cubic-bezier(.23,1,.32,1), reduced motion kills all of it. */
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .line>span{display:block;animation:lineUp .85s cubic-bezier(.23,1,.32,1) both}
+h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero .lead{animation:fadeUp .8s .3s cubic-bezier(.23,1,.32,1) both}
+.hero-cta{animation:fadeUp .8s .42s cubic-bezier(.23,1,.32,1) both}
+.hero-points{animation:fadeUp .8s .54s cubic-bezier(.23,1,.32,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero::after{transform:translateX(var(--wmx,0px));will-change:transform}
+.hero-card .photo{transition:opacity .32s ease,transform .6s cubic-bezier(.23,1,.32,1)}
+.hero-card .photo.swap{opacity:0;transform:scale(1.04)}
+.card .photo{transition:transform .8s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover){.card:hover .photo{transform:scale(1.035)}}
+.reveal{transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1)}
+.sec-head .tag::before{transition:width .9s cubic-bezier(.23,1,.32,1) .15s}
+.sec-head.in .tag::before{width:64px}
+.compare tbody tr{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s cubic-bezier(.23,1,.32,1)}
+.compare.in tbody tr{opacity:1;transform:none}
+.compare.in tbody tr:nth-child(2){transition-delay:.06s}.compare.in tbody tr:nth-child(3){transition-delay:.12s}
+.compare.in tbody tr:nth-child(4){transition-delay:.18s}.compare.in tbody tr:nth-child(5){transition-delay:.24s}
+.compare.in tbody tr:nth-child(6){transition-delay:.3s}.compare.in tbody tr:nth-child(7){transition-delay:.36s}
+.steps{border-top:none}
+.step{position:relative}
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--olive-950);
+  transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.23,1,.32,1)}
+.step.in::before{transform:scaleX(1)}
+.step:nth-child(2)::before{transition-delay:.12s}.step:nth-child(3)::before{transition-delay:.24s}
+.step:nth-child(4)::before{transition-delay:.36s}
+.step .num{transition:transform .7s cubic-bezier(.23,1,.32,1),opacity .7s ease}
+.step:not(.in) .num{opacity:0;transform:translateY(14px)}
+.marquee-track{animation-duration:26s}
+@media(prefers-reduced-motion:reduce){
+  h1 .line>span,.hero .lead,.hero-cta,.hero-points{animation:none}
+  .compare tbody tr,.step:not(.in) .num{opacity:1;transform:none}
+  .step::before{transform:scaleX(1)}
+  .hero::after{transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -858,7 +898,7 @@ body{background:linear-gradient(180deg,#f8f1de,#f5ecd6)}
       <img class="hero-seal" src="assets/logo.webp" alt="" aria-hidden="true" width="116" height="116">
       <div>
         <span class="eyebrow">Sewa alat grill di Surabaya, mulai Rp2.000</span>
-        <h1>Sewa alat grill Surabaya.<br><span class="hl">Grill-an seru,</span> tanpa ribet.</h1>
+        <h1><span class="line"><span>Sewa alat grill Surabaya.</span></span><span class="line"><span><span class="hl">Grill-an seru,</span> tanpa ribet.</span></span></h1>
         <p class="lead">Buat BBQ-an di rumah, kos, apartemen, atau piknik bareng teman. Pilih paket lengkap atau sewa satuan sesuai kebutuhan, lalu booking lewat WhatsApp.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener" data-channel-label>Booking via Instagram</a>
@@ -1177,6 +1217,43 @@ onScroll();
     const body=d.querySelector(".faq-body");if(!body)return;
     d.addEventListener("toggle",()=>{if(d.open&&body.animate)
       body.animate([{height:"0px",opacity:0},{height:body.scrollHeight+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.22,1,.36,1)"});});});
+})();
+
+// ANIM PASS JS: watermark parallax, hero photo swap, price count-up, compare reveal.
+(function(){
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero=document.querySelector(".hero");
+  if(hero&&!reduced){
+    let ticking=false;
+    const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+      const y=Math.min(window.scrollY,700);
+      hero.style.setProperty("--wmx",(-y*.14)+"px");ticking=false;});};
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+  const heroPhoto=document.querySelector(".hero-card .photo");
+  const PHOTOS={basic:"assets/paket-basic.jpg",mate:"assets/paket-grill-mate.jpg"};
+  document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.addEventListener("click",()=>{
+    if(!heroPhoto)return;const src=PHOTOS[b.dataset.calcPkg];
+    if(heroPhoto.getAttribute("src")===src)return;
+    heroPhoto.classList.add("swap");
+    setTimeout(()=>{heroPhoto.src=src;
+      heroPhoto.onload=()=>heroPhoto.classList.remove("swap");
+      setTimeout(()=>heroPhoto.classList.remove("swap"),450);},reduced?0:300);
+  }));
+  const io2=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;io2.unobserve(e.target);
+    e.target.classList.add("in");
+    if(e.target.classList.contains("big-price")&&!reduced){
+      const el=e.target,target=parseInt(el.dataset.count||"0",10);if(!target)return;
+      const small=el.querySelector("small"),suffix=small?" "+small.outerHTML:"",t0=performance.now();
+      (function tick(t){const k=Math.min(1,(t-t0)/900),ease=1-Math.pow(1-k,4);
+        el.innerHTML="Rp"+Math.round(target*ease).toLocaleString("id-ID")+suffix;
+        if(k<1)requestAnimationFrame(tick);})(t0);
+    }
+  }),{threshold:.25});
+  document.querySelectorAll(".compare").forEach(el=>io2.observe(el));
+  document.querySelectorAll(".big-price").forEach(el=>{
+    const m=el.textContent.replace(/[^0-9]/g,"");el.dataset.count=m;io2.observe(el);});
 })();
 </script>
 </body>
