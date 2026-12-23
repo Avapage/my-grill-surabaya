@@ -210,6 +210,17 @@ footer a{color:var(--bone);font-weight:650} footer a:hover{color:var(--amber)}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* POLISH after harsh check: tighter hero, equal cards, satuan balance, photo grade */
+.hero-grid{padding:52px 0 44px}
+.hero-photo img{aspect-ratio:5/5.4;filter:saturate(1.06) contrast(1.05)}
+.card .photo{filter:saturate(1.06) contrast(1.05)}
+.cards{align-items:stretch}
+.card{display:flex;flex-direction:column}
+.card-body{display:flex;flex-direction:column;flex:1}
+.card .btn{margin-top:auto}
+.satuan{padding:36px 40px}
+@media(max-width:900px){.hero-grid{padding:44px 0 40px}.hero-photo img{aspect-ratio:4/3}}
 </style>
 <script type="application/ld+json">
 {
