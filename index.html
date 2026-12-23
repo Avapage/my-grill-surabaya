@@ -1080,6 +1080,14 @@ footer .brand small{color:var(--flame-light,#f2a541)}
 footer a::after{display:none!important}
 footer::before{-webkit-text-stroke-color:rgba(242,165,65,.10)}
 .foot-bottom{position:relative;z-index:1}
+
+/* FOOTER4 owner: di bawah gausah diulangi lagi harganya.
+   Price column becomes Info Sewa, chips and bottom bar lose all prices. */
+.foot-info{list-style:none;margin:0;padding:0}
+.foot-info li{padding:.62rem 0;border-bottom:1px dashed rgba(247,240,221,.18);line-height:1.5}
+.foot-info li:first-child{padding-top:0}
+.foot-info b{color:#f7f0dd;display:block}
+.foot-info span{color:rgba(247,240,221,.68);font-size:.9rem}
 </style>
 <script type="application/ld+json">
 {
@@ -1399,13 +1407,16 @@ footer::before{-webkit-text-stroke-color:rgba(242,165,65,.10)}
       <div>
         <a class="brand" href="#"><img class="logo" src="assets/logo.webp" alt="Logo My Grill Surabaya" width="46" height="46"><span>My Grill Surabaya<small>Sewa Alat Grill</small></span></a>
         <p class="foot-desc">Sewa alat grill di Surabaya buat BBQ-an di rumah, kos, apartemen, atau piknik. Paket lengkap atau satuan, booking lewat WhatsApp.</p>
-        <div class="foot-chips"><span>Paket mulai Rp35.000</span><span>Satuan mulai Rp2.000</span><span>Surabaya dan sekitarnya</span></div>
+        <div class="foot-chips"><span>Diantar, COD, ambil sendiri</span><span>Booking via WhatsApp</span><span>Surabaya dan sekitarnya</span></div>
       </div>
       <div>
-        <h3>Paket dan Harga</h3>
-        <a class="foot-price" data-booking data-paket="Paket Basic" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Paket Basic</b><small>Kompor, grill pan, gas, capitan</small></span><span class="fp">Rp35.000</span></a>
-        <a class="foot-price" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Grill Mate</b><small>Set lengkap plus piring dan mangkuk</small></span><span class="fp">Rp45.000</span></a>
-        <a class="foot-price" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener"><span><b>Sewa Satuan</b><small>Ambil alat yang dibutuhkan saja</small></span><span class="fp">Rp2.000</span></a>
+        <h3>Info Sewa</h3>
+        <ul class="foot-info">
+          <li><b>Serah terima fleksibel</b><span>Diantar, COD, atau ambil sendiri, sepakat saat booking.</span></li>
+          <li><b>Jaminan ringan</b><span>KTP, SIM, atau KTM, atau deposit sesuai kesepakatan.</span></li>
+          <li><b>Bisa tambah hari</b><span>Chat admin sebelum masa sewa habis buat cek jadwal.</span></li>
+          <li><b>Kembali bersih</b><span>Alat dikembalikan bersih dan lengkap seperti diterima.</span></li>
+        </ul>
       </div>
       <div>
         <h3>Jelajahi</h3>
@@ -1425,7 +1436,7 @@ footer::before{-webkit-text-stroke-color:rgba(242,165,65,.10)}
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 <b>My Grill Surabaya</b>. Grill, chill, repeat.</span>
-      <span>Tambah hari: Basic Rp10.000, Grill Mate Rp15.000.</span>
+      <span>Booking via WhatsApp, sebut paket dan tanggal sewanya.</span>
     </div>
   </div>
 </footer>
