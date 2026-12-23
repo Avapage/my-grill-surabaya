@@ -1152,7 +1152,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
    quieter wordmark, bottom bar clear of the mobile booking bar. */
 @media(max-width:700px){
   footer{padding-top:2.1rem!important}
-  .foot{gap:1.55rem}
+  .foot{grid-template-columns:1fr;gap:1.55rem}
   footer .brand .logo{width:40px;height:40px}
   .foot-desc{margin:.75rem 0 .85rem;line-height:1.55;font-size:.95rem;max-width:none}
   .foot-chips{gap:.4rem}
@@ -1216,6 +1216,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
     }
    ],
    "hasMap": "https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7",
+   "paymentAccepted": "QRIS, Transfer, Cash",
    "sameAs": [
     "https://www.instagram.com/mygrillsurabaya/",
     "https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7"
@@ -1276,7 +1277,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
      "name": "Berapa harga sewa alat grill di Surabaya?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Paket Basic Rp35.000 dan Grill Mate Rp45.000 per sewa. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate."
+      "text": "Paket Basic Rp35.000 dan Grill Mate Rp45.000 per hari. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate."
      }
     },
     {
@@ -1300,7 +1301,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
      "name": "Booking-nya bagaimana?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Klik tombol booking di halaman ini. Kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya."
+      "text": "Kami buka setiap hari, admin online hampir 24 jam kecuali lagi tidur. Klik tombol booking di halaman ini, kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya. Bayar bisa QRIS, transfer, atau cash."
      }
     },
     {
@@ -1324,7 +1325,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
      "name": "Satu hari sewa dihitung bagaimana?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Harga paket berlaku per masa sewa, tambah hari dikenai tarif tambah hari paketnya. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal."
+      "text": "Harga paket berlaku per hari. Tambah hari dikenai tarif tambah hari paketnya, Basic Rp10.000 per hari dan Grill Mate Rp15.000 per hari. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal."
      }
     }
    ]
@@ -1375,11 +1376,11 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <h2>Pilihan paling dicari</h2>
         <div class="price-row level-light" role="button" tabindex="0" aria-label="Pilih Paket Basic">
           <div><div class="name">Paket Basic</div><div class="desc">Perlengkapan inti buat grill-an simpel</div></div>
-          <div class="price">Rp35.000 <small>/ sewa</small></div>
+          <div class="price">Rp35.000 <small>/ hari</small></div>
         </div>
         <div class="price-row level-deep" role="button" tabindex="0" aria-label="Pilih Grill Mate">
           <div><div class="name">Grill Mate</div><div class="desc">Paket lebih lengkap, tinggal bawa bahan</div></div>
-          <div class="price">Rp45.000 <small>/ sewa</small></div>
+          <div class="price">Rp45.000 <small>/ hari</small></div>
         </div>
         <div class="price-row" style="margin-bottom:0">
           <div><div class="name">Sewa Satuan</div><div class="desc">Ambil yang kurang saja</div></div>
@@ -1399,9 +1400,9 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
             </div>
           </div>
           <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
-          <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per sewa. Tambah hari Rp15.000.</p>
+          <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per hari. Tambah hari Rp15.000.</p>
           <a class="btn btn-primary" id="calc-book" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
-          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Buka setiap hari. Surabaya sekarang <b id="sby-clock">--:--</b> WIB</div>
+          <div class="clock-line"><span class="clock-dot" aria-hidden="true"></span>Buka setiap hari, admin online hampir 24 jam kecuali lagi tidur. Surabaya sekarang <b id="sby-clock">--:--</b> WIB</div>
         </div>
       </div>
     </div>
@@ -1414,14 +1415,14 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
       <div class="sec-head">
         <span class="tag">Paket</span>
         <h2>Paket sewa alat grill, tinggal pilih yang pas</h2>
-        <p>Harga per masa sewa. Tanya admin buat cek ketersediaan di tanggal kamu, isi paket, dan opsi antar atau ambil sendiri.</p>
+        <p>Harga sewa per hari. Tanya admin buat cek ketersediaan di tanggal kamu, isi paket, dan opsi antar atau ambil sendiri.</p>
       </div>
       <div class="cards">
         <article class="card">
           <img class="photo" src="assets/sewa-alat-grill-surabaya-paket-basic.webp" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy" decoding="async">
           <h3>Paket Basic</h3>
           <p class="sub">Buat grill-an simpel berdua atau bertiga.</p>
-          <div class="big-price">Rp35.000 <small>/ sewa</small></div>
+          <div class="big-price">Rp35.000 <small>/ hari</small></div>
           <ul>
             <li>Kompor portable</li>
             <li>Grill pan</li>
@@ -1437,7 +1438,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
           <img class="photo" src="assets/sewa-alat-grill-surabaya-grill-mate.webp" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy" decoding="async">
           <h3>Grill Mate</h3>
           <p class="sub">Set makan untuk 2 orang, paket lebih lengkap tinggal bawa bahan.</p>
-          <div class="big-price">Rp45.000 <small>/ sewa</small></div>
+          <div class="big-price">Rp45.000 <small>/ hari</small></div>
           <ul>
             <li>Kompor portable</li>
             <li>Grill pan</li>
@@ -1474,7 +1475,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
             <button type="button" data-satuan-item="kuas/spatula" aria-pressed="false">Kuas/spatula</button>
             <button type="button" data-satuan-item="sumpit bambu" aria-pressed="false">Sumpit bambu</button>
           </div>
-          <p class="satuan-note">Klik alatnya, tombol di samping langsung menyiapkan pesan WhatsApp untuk alat itu.</p>
+          <p class="satuan-note">Harga tiap alat langsung kepoin admin di WhatsApp. Klik alatnya, tombol di samping menyiapkan pesan untuk alat itu.</p>
         </div>
         <a class="btn btn-primary" id="satuan-book" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Tanya Satuan via WhatsApp</a>
       </div>
@@ -1505,7 +1506,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         </div>
         <ul class="rules">
           <li><b>Jaminan</b><span>Siapkan salah satu identitas: KTP, SIM, atau KTM, atau deposit. Tanyakan mekanismenya di WhatsApp sebelum serah terima, identitas ditahan atau cukup dicatat dan depositnya berapa. Sepakat dulu, baru serahkan.</span></li>
-          <li><b>Pembayaran</b><span>Metode bayar, nominal DP, dan pelunasan dikonfirmasi admin sebelum booking final. Simpan bukti bayarnya.</span></li>
+          <li><b>Pembayaran</b><span>Bisa QRIS, transfer, atau cash. Nominal DP dan pelunasan dikonfirmasi admin sebelum booking final, simpan bukti bayarnya.</span></li>
           <li><b>Kebersihan</b><span>Alat dikembalikan dalam keadaan bersih dan lengkap seperti saat diterima.</span></li>
           <li><b>Kerusakan</b><span>Alat hilang atau rusak jadi tanggung jawab penyewa, diganti sesuai nilai alat.</span></li>
           <li><b>Tambah hari</b><span>Mau perpanjang? Chat admin sebelum masa sewa habis buat cek jadwal berikutnya.</span></li>
@@ -1519,12 +1520,12 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
           <span class="tag">FAQ</span>
           <h2>FAQ sewa alat grill Surabaya</h2>
         </div>
-        <details><summary>Booking-nya bagaimana?</summary><div class="faq-body"><p>Kami buka setiap hari. Klik tombol booking di halaman ini, kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya.</p></div></details>
+        <details><summary>Booking-nya bagaimana?</summary><div class="faq-body"><p>Kami buka setiap hari, admin online hampir 24 jam kecuali lagi tidur. Klik tombol booking di halaman ini, kamu diarahkan ke WhatsApp admin dengan pesan yang sudah terisi. Sebut paket atau alat dan tanggal sewanya. Bayar bisa QRIS, transfer, atau cash.</p></div></details>
         <details><summary>Bisa diantar?</summary><div class="faq-body"><p>Opsi serah terima ada diantar, COD, atau ambil sendiri. Ongkos antar tergantung jarak, tanya admin saat booking.</p></div></details>
         <details><summary>Kalau mau tambah hari?</summary><div class="faq-body"><p>Bisa selama alat belum dibooking penyewa berikutnya. Chat admin sebelum masa sewa berakhir.</p></div></details>
-        <details><summary>Berapa harga sewa alat grill di Surabaya?</summary><div class="faq-body"><p>Paket Basic Rp35.000 dan Grill Mate Rp45.000 per sewa. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate.</p></div></details>
+        <details><summary>Berapa harga sewa alat grill di Surabaya?</summary><div class="faq-body"><p>Paket Basic Rp35.000 dan Grill Mate Rp45.000 per hari. Sewa alat satuan mulai Rp2.000. Tambah hari Rp10.000 untuk Basic dan Rp15.000 untuk Grill Mate.</p></div></details>
         <details><summary>Bisa sewa kompor portable atau grill pan saja?</summary><div class="faq-body"><p>Bisa. Semua alat bisa disewa satuan mulai Rp2.000 tanpa ambil paket, termasuk kompor portable, grill pan, dan capitan. Pilih alatnya di bagian Sewa Satuan, lalu chat admin untuk harga alat itu dan cek tanggal.</p></div></details>
-        <details><summary>Satu hari sewa dihitung bagaimana?</summary><div class="faq-body"><p>Harga paket berlaku per masa sewa, tambah hari dikenai tarif tambah hari paketnya. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal.</p></div></details>
+        <details><summary>Satu hari sewa dihitung bagaimana?</summary><div class="faq-body"><p>Harga paket berlaku per hari. Tambah hari dikenai tarif tambah hari paketnya, Basic Rp10.000 per hari dan Grill Mate Rp15.000 per hari. Jam serah terima dan jam kembali disepakati dengan admin saat booking, jadi sebut tanggal dan jam rencanamu di WhatsApp biar jadwalnya jelas dari awal.</p></div></details>
         <details><summary>Lokasinya di Surabaya mana?</summary><div class="faq-body"><p>Base My Grill Surabaya di Tanah Kali Kedinding, Kenjeran, Surabaya Utara, melayani Surabaya dan sekitarnya. <a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat titiknya di Google Maps</a> kalau mau ambil sendiri. Sebut lokasimu saat chat, admin cek bisa diantar, COD, atau lebih enak ambil sendiri.</p></div></details>
       </div>
     </div>
@@ -1559,7 +1560,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
     <div class="wrap">
       <div class="cta"><div class="css-glow" aria-hidden="true"><i></i><i></i><i></i></div>
         <h2>Mau grill-an kapan?</h2>
-        <p>Kami buka setiap hari. Cek stok buat tanggalmu sekarang. Paket mulai Rp35.000, satuan mulai Rp2.000.</p>
+        <p>Kami buka setiap hari, admin online hampir 24 jam kecuali lagi tidur. Cek stok buat tanggalmu sekarang. Paket mulai Rp35.000, satuan mulai Rp2.000.</p>
         <div class="row">
           <a class="btn btn-light" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener" data-channel-label>Booking via Instagram</a>
           <a class="btn" style="border-color:rgba(255,255,255,.6);color:#fff" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Instagram @mygrillsurabaya</a>
@@ -1591,7 +1592,7 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <h3>Kontak</h3>
         <p><span class="fc-label">Booking</span><br><a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">WhatsApp 0851-1733-1650</a></p>
         <p><span class="fc-label">Instagram</span><br><a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">@mygrillsurabaya</a></p>
-        <p><span class="fc-label">Jam operasional</span><br>Buka setiap hari</p>
+        <p><span class="fc-label">Jam operasional</span><br>Buka setiap hari, admin online hampir 24 jam kecuali lagi tidur</p>
         <p><span class="fc-label">Area layanan</span><br>Base di Tanah Kali Kedinding, Kenjeran. Melayani Surabaya dan sekitarnya.<br><a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a></p>
       </div>
     </div>
@@ -1673,7 +1674,7 @@ onScroll();
   function renderCalc(animate){
     const p=PKG[cur],total=p.base+(days-1)*p.extra;
     daysEl.textContent=days;
-    noteEl.textContent=p.name+" "+fmt(p.base)+" per sewa. Tambah hari "+fmt(p.extra)+".";
+    noteEl.textContent=p.name+" "+fmt(p.base)+" per hari. Tambah hari "+fmt(p.extra)+".";
     bookEl.textContent="Booking "+p.name;
     bookEl.setAttribute("data-paket",p.name);
     const waText=(pkg,dayCount,amount)=>"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
