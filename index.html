@@ -889,6 +889,12 @@ img{content-visibility:auto}
 /* GLOW3FIX outer glow was killed by old display:none layer, revive it */
 .cta::before{display:block!important;width:auto;height:auto;top:0;right:0;bottom:0;left:0;
   background:transparent;filter:none;border-radius:inherit}
+
+/* GLOW4FIX outer breathing explicit, stronger halo */
+.cta::before{animation:ctaGlow 4.5s ease-in-out infinite alternate!important;
+  box-shadow:0 0 54px rgba(242,165,65,.42),0 0 110px rgba(224,106,31,.26)}
+@keyframes ctaGlow{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cta::before{animation:none!important;opacity:.7}}
 </style>
 <script type="application/ld+json">
 {
@@ -1433,7 +1439,8 @@ onScroll();
       vec3 rust  = vec3(0.88, 0.42, 0.12);
       vec3 col = mix(rust, amber, clamp(uv.y*0.75+0.3,0.0,1.0));
       float feather = smoothstep(0.0,0.16,uv.x)*smoothstep(1.0,0.84,uv.x)*smoothstep(0.0,0.16,uv.y)*smoothstep(1.0,0.84,uv.y);
-      gl_FragColor = vec4(col, g * uAmp * feather);
+      float dith = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233))) * 43758.5453) / 255.0;
+      gl_FragColor = vec4(col + dith, g * uAmp * feather);
     }`;
   const VERT = "attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }";
   function makeGlow(host, seed, amp){
