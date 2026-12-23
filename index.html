@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://my-grill-surabaya.netlify.app/assets/paket-grill-mate.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="assets/logo-180.png">
 <link rel="apple-touch-icon" href="assets/logo-180.png">
 <style>
@@ -1095,6 +1095,12 @@ footer{background:#0a1e11!important;border-top:none!important}
 .foot-info li{border-bottom:none!important;padding:.5rem 0}
 .foot-bottom{border-top:none!important}
 .foot-chips span{border:none;background:rgba(247,240,221,.10)}
+
+/* PERF2 owner: optimisasi lebih ringan. Below-fold sections skip rendering
+   work until near viewport; header blur cheaper. Visuals unchanged. */
+section,footer{content-visibility:auto;contain-intrinsic-size:auto 720px}
+header{backdrop-filter:blur(14px) saturate(1.4)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4)!important}
 </style>
 <script type="application/ld+json">
 {
@@ -1234,7 +1240,7 @@ footer{background:#0a1e11!important;border-top:none!important}
         </div>
       </div>
       <div class="hero-card" aria-label="Ringkasan harga">
-        <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" fetchpriority="high" decoding="async">
+        <img class="photo" src="assets/paket-grill-mate.webp" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" fetchpriority="high" decoding="async">
         <h2>Pilihan paling dicari</h2>
         <div class="price-row level-light" role="button" tabindex="0" aria-label="Pilih Paket Basic">
           <div><div class="name">Paket Basic</div><div class="desc">Perlengkapan inti buat grill-an simpel</div></div>
@@ -1281,7 +1287,7 @@ footer{background:#0a1e11!important;border-top:none!important}
       </div>
       <div class="cards">
         <article class="card">
-          <img class="photo" src="assets/paket-basic.jpg" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy" decoding="async">
+          <img class="photo" src="assets/paket-basic.webp" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy" decoding="async">
           <h3>Paket Basic</h3>
           <p class="sub">Buat grill-an simpel berdua atau bertiga.</p>
           <div class="big-price">Rp35.000 <small>/ sewa</small></div>
@@ -1297,7 +1303,7 @@ footer{background:#0a1e11!important;border-top:none!important}
         </article>
         <article class="card featured">
           <span class="badge">Paling lengkap</span>
-          <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy" decoding="async">
+          <img class="photo" src="assets/paket-grill-mate.webp" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy" decoding="async">
           <h3>Grill Mate</h3>
           <p class="sub">Paket andalan buat kumpul bareng teman dan keluarga.</p>
           <div class="big-price">Rp45.000 <small>/ sewa</small></div>
@@ -1580,7 +1586,7 @@ onScroll();
     window.addEventListener("scroll",onScroll,{passive:true});onScroll();
   }
   const heroPhoto=document.querySelector(".hero-card .photo");
-  const PHOTOS={basic:"assets/paket-basic.jpg",mate:"assets/paket-grill-mate.jpg"};
+  const PHOTOS={basic:"assets/paket-basic.webp",mate:"assets/paket-grill-mate.webp"};
   document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.addEventListener("click",()=>{
     if(!heroPhoto)return;const src=PHOTOS[b.dataset.calcPkg];
     if(heroPhoto.getAttribute("src")===src)return;
@@ -1624,7 +1630,7 @@ onScroll();
     });
     // ambient embers from the base, slow
     setInterval(()=>{
-      if(document.hidden||window.scrollY>760||hero.querySelectorAll(".ember").length>14)return;
+      if(document.hidden||window.scrollY>760||hero.querySelectorAll(".ember").length>9)return;
       const s=document.createElement("span"),size=2.5+Math.random()*4;
       s.className="ember";s.style.width=s.style.height=size+"px";
       s.style.left=(Math.random()*hero.clientWidth)+"px";
@@ -1632,7 +1638,7 @@ onScroll();
       s.style.setProperty("--drift",((Math.random()*70)-35)+"px");
       s.style.animationDuration=(2.6+Math.random()*1.8)+"s";
       hero.appendChild(s);setTimeout(()=>s.remove(),4800);
-    },760);
+    },980);
   }
   const clock=document.getElementById("sby-clock");
   if(clock){
@@ -1699,8 +1705,8 @@ onScroll();
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     function resize(){
       const r = host.getBoundingClientRect();
-      canvas.width  = Math.max(160, Math.min(520, Math.round(r.width  * 0.35)));
-      canvas.height = Math.max(120, Math.min(340, Math.round(r.height * 0.35)));
+      canvas.width  = Math.max(160, Math.min(520, Math.round(r.width  * 0.28)));
+      canvas.height = Math.max(120, Math.min(340, Math.round(r.height * 0.28)));
       gl.viewport(0, 0, canvas.width, canvas.height);
     }
     resize();
