@@ -880,6 +880,11 @@ img{content-visibility:auto}
 @media(prefers-reduced-motion:reduce){
   .cta::before,.mobile-bar a{animation:none}
 }
+
+/* GLOW2FIX CTA glow stronger, feathered, outer glow unclipped */
+.cta{overflow:visible}
+.cta .glow-canvas{border-radius:inherit}
+.cta::before{inset:0;z-index:-1}
 </style>
 <script type="application/ld+json">
 {
@@ -1409,7 +1414,7 @@ onScroll();
   if (navigator.connection && navigator.connection.saveData) return;
   const FRAG = `
     precision mediump float;
-    uniform vec2 uRes; uniform float uTime; uniform float uSeed;
+    uniform vec2 uRes; uniform float uTime; uniform float uSeed; uniform float uAmp;
     float blob(vec2 p, vec2 c, float r){ float d = length(p - c); return smoothstep(r, 0.0, d); }
     void main(){
       vec2 uv = gl_FragCoord.xy / uRes;
@@ -1422,11 +1427,12 @@ onScroll();
       g = pow(clamp(g, 0.0, 1.0), 1.7);
       vec3 amber = vec3(0.95, 0.65, 0.25);
       vec3 rust  = vec3(0.88, 0.42, 0.12);
-      vec3 col = mix(rust, amber, uv.y);
-      gl_FragColor = vec4(col, g * 0.34);
+      vec3 col = mix(rust, amber, clamp(uv.y*0.75+0.3,0.0,1.0));
+      float feather = smoothstep(0.0,0.16,uv.x)*smoothstep(1.0,0.84,uv.x)*smoothstep(0.0,0.16,uv.y)*smoothstep(1.0,0.84,uv.y);
+      gl_FragColor = vec4(col, g * uAmp * feather);
     }`;
   const VERT = "attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }";
-  function makeGlow(host, seed){
+  function makeGlow(host, seed, amp){
     if (!host) return;
     const canvas = document.createElement("canvas");
     canvas.className = "glow-canvas";
@@ -1453,6 +1459,7 @@ onScroll();
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uSeed = gl.getUniformLocation(prog, "uSeed");
+    const uAmp = gl.getUniformLocation(prog, "uAmp");
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     function resize(){
       const r = host.getBoundingClientRect();
@@ -1471,6 +1478,7 @@ onScroll();
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, (now - t0) / 1000);
         gl.uniform1f(uSeed, seed);
+        gl.uniform1f(uAmp, amp);
         gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
@@ -1484,8 +1492,8 @@ onScroll();
     document.addEventListener("visibilitychange", () => { if (!document.hidden && visible) kick(); });
     let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(resize, 200); }, {passive:true});
   }
-  makeGlow(document.querySelector(".hero"), 0.0);
-  makeGlow(document.querySelector(".cta"), 4.7);
+  makeGlow(document.querySelector(".hero"), 0.0, 0.40);
+  makeGlow(document.querySelector(".cta"), 4.7, 0.62);
 })();
 </script>
 </body>
