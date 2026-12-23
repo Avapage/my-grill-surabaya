@@ -1170,6 +1170,50 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
     padding:1rem 0 6.4rem;font-size:.82rem;line-height:1.55}
   footer::before{font-size:2.55rem;bottom:-.18em}
 }
+
+/* AUDIT3 2026-12-24: faster first paint, satuan card grid, Grill Mate extras,
+   real-photo gallery strip, footer info bar. No invented prices or reviews. */
+.hero-grid>*:first-child>*{animation-duration:.3s}
+h1 .line>span{animation-duration:.32s}
+h1 .line:nth-child(2)>span{animation-delay:.03s}
+.hero .lead{animation-duration:.28s;animation-delay:.04s}
+.hero-cta{animation-duration:.28s;animation-delay:.07s}
+.hero-points{animation-duration:.28s;animation-delay:.1s}
+.hero-card{animation-duration:.32s;animation-delay:0s}
+.reveal{transition-duration:.3s,.3s}
+.satuan-items{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.satuan-items button{text-align:left;border-radius:12px;padding:.85rem .95rem;
+  font-weight:800;line-height:1.3;min-height:64px}
+.satuan-items button::after{content:"Tanya harga di WA";display:block;margin-top:.3rem;
+  font-size:.74rem;font-weight:700;color:var(--muted)}
+.satuan-items button[aria-pressed="true"]::after{color:rgba(247,240,221,.82)}
+.card li.extra{font-weight:800}
+.extra-tag{display:inline-block;margin-left:.45rem;padding:.12rem .5rem;border-radius:999px;
+  background:var(--flame-deep);color:#fff7e8;font-size:.68rem;font-weight:800;
+  letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.gallery-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gallery-tile{margin:0;background:#fffdf4;border:1.5px solid rgba(23,56,36,.32);
+  border-radius:12px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.gallery-tile img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;display:block}
+.gallery-tile figcaption{padding:.8rem 1rem;font-weight:800;font-size:.94rem}
+.gallery-tile figcaption span{display:block;margin-top:.2rem;color:var(--muted);
+  font-weight:600;font-size:.85rem;line-height:1.45}
+.gallery-ig{background:var(--deep-green,#0d2415);color:#f7f0dd;display:flex;
+  flex-direction:column;justify-content:center;padding:1.4rem;min-height:100%}
+.gallery-ig b{font-family:var(--serif,serif);font-size:1.5rem;line-height:1.2}
+.gallery-ig span{margin-top:.6rem;color:rgba(247,240,221,.82);line-height:1.55;font-size:.94rem}
+.foot-info-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.4rem}
+.foot-info-item{background:rgba(247,240,221,.06);border-radius:12px;padding:1rem 1.1rem}
+.foot-info-item .fc-label{display:block;margin-bottom:.4rem}
+.foot-info-item p{margin:0;line-height:1.55;font-size:.96rem}
+.foot-info-item a{color:var(--flame-light,#f2a541);font-weight:800}
+@media(max-width:800px){
+  .satuan-items{grid-template-columns:repeat(2,1fr)}
+  .gallery-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:.4rem;-webkit-overflow-scrolling:touch}
+  .gallery-tile{flex:0 0 78%;scroll-snap-align:start}
+  .foot-info-bar{grid-template-columns:1fr;gap:.7rem;margin-bottom:1.9rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1443,11 +1487,11 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
             <li>Kompor portable</li>
             <li>Grill pan</li>
             <li>Tokai gas</li>
-            <li>Piring (2)</li>
-            <li>Mangkuk (2)</li>
-            <li>Capitan (2)</li>
-            <li>Pisau</li>
-            <li>Kuas/spatula (2)</li>
+            <li class="extra">Piring (2)<span class="extra-tag">Ekstra</span></li>
+            <li class="extra">Mangkuk (2)<span class="extra-tag">Ekstra</span></li>
+            <li class="extra">Capitan (2)<span class="extra-tag">Ekstra</span></li>
+            <li class="extra">Pisau<span class="extra-tag">Ekstra</span></li>
+            <li class="extra">Kuas/spatula (2)<span class="extra-tag">Ekstra</span></li>
             <li>Sumpit bambu free (2)</li>
             <li>Tambah hari Rp15.000</li>
           </ul>
@@ -1493,6 +1537,30 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <div class="step"><div class="num">2</div><h3>Chat admin</h3><p>Klik tombol booking, pesan WhatsApp-nya sudah terisi otomatis. Sebut paket dan tanggal sewa. Admin cek stok di tanggal itu.</p></div>
         <div class="step"><div class="num">3</div><h3>Sepakat dan bayar</h3><p>Konfirmasi harga, pembayaran, dan cara serah terima: diantar, COD, atau ambil sendiri.</p></div>
         <div class="step"><div class="num">4</div><h3>Grill-an, lalu kembalikan</h3><p>Pakai alatnya, bersihkan, lalu kembalikan sesuai jadwal yang disepakati.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeri" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Galeri</span>
+        <h2>Isi paketnya, foto asli</h2>
+        <p>Ini foto alat yang benar-benar kamu terima, bukan foto stok. Dokumentasi dan katalog lain ada di Instagram.</p>
+      </div>
+      <div class="gallery-strip">
+        <a class="gallery-tile" href="#paket">
+          <img src="assets/sewa-alat-grill-surabaya-paket-basic.webp" alt="Isi Paket Basic My Grill Surabaya" width="444" height="295" loading="lazy" decoding="async">
+          <figcaption>Paket Basic Rp35.000 per hari<span>Kompor portable, grill pan, Tokai gas, capitan, sumpit free.</span></figcaption>
+        </a>
+        <a class="gallery-tile" href="#paket">
+          <img src="assets/sewa-alat-grill-surabaya-grill-mate.webp" alt="Isi Paket Grill Mate My Grill Surabaya" width="444" height="297" loading="lazy" decoding="async">
+          <figcaption>Grill Mate Rp45.000 per hari<span>Set makan 2 orang, tinggal bawa bahan.</span></figcaption>
+        </a>
+        <a class="gallery-tile gallery-ig" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">
+          <b>@mygrillsurabaya</b>
+          <span>Lihat katalog, dokumentasi, dan aktivitas My Grill di Instagram sebelum booking.</span>
+        </a>
       </div>
     </div>
   </section>
@@ -1571,6 +1639,20 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
 <footer>
   <div class="css-glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
+    <div class="foot-info-bar">
+      <div class="foot-info-item">
+        <span class="fc-label">Jam operasional</span>
+        <p>Buka setiap hari, admin online hampir 24 jam kecuali lagi tidur.</p>
+      </div>
+      <div class="foot-info-item">
+        <span class="fc-label">Area layanan</span>
+        <p>Base di Tanah Kali Kedinding, Kenjeran. Melayani Surabaya dan sekitarnya.</p>
+      </div>
+      <div class="foot-info-item">
+        <span class="fc-label">Arah lokasi</span>
+        <p><a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a><br>Buat cek jarak dan rute ambil sendiri.</p>
+      </div>
+    </div>
     <div class="foot">
       <div>
         <a class="brand" href="#"><img class="logo" src="assets/logo.webp" alt="Logo My Grill Surabaya" width="46" height="46"><span>My Grill Surabaya<small>Sewa Alat Grill</small></span></a>
@@ -1590,8 +1672,6 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
         <h3>Kontak</h3>
         <p><span class="fc-label">Booking</span><br><a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">WhatsApp 0851-1733-1650</a></p>
         <p><span class="fc-label">Instagram</span><br><a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">@mygrillsurabaya</a></p>
-        <p><span class="fc-label">Jam operasional</span><br>Buka setiap hari, admin online hampir 24 jam kecuali lagi tidur</p>
-        <p><span class="fc-label">Area layanan</span><br>Base di Tanah Kali Kedinding, Kenjeran. Melayani Surabaya dan sekitarnya.<br><a href="https://maps.app.goo.gl/nrBdQZtUxQSXWAbg7" target="_blank" rel="noopener">Lihat lokasi di Google Maps</a></p>
       </div>
     </div>
     <div class="foot-bottom">
