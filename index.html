@@ -1146,6 +1146,30 @@ h1 .line:nth-child(2)>span{animation-delay:.06s}
 .trust-card span{color:var(--muted);font-size:.92rem;line-height:1.55}
 .trust-note{margin-top:1rem;color:var(--muted);line-height:1.65;max-width:52rem}
 @media(max-width:800px){.trust-grid{grid-template-columns:1fr}}
+
+/* FOOTER-MOBILE owner: tampilan mobile desak-desakan. Footer gets breathing
+   room: compact brand block, 2x2 nav pills, 2-column contact grid,
+   quieter wordmark, bottom bar clear of the mobile booking bar. */
+@media(max-width:700px){
+  footer{padding-top:2.1rem!important}
+  .foot{gap:1.55rem}
+  footer .brand .logo{width:40px;height:40px}
+  .foot-desc{margin:.75rem 0 .85rem;line-height:1.55;font-size:.95rem;max-width:none}
+  .foot-chips{gap:.4rem}
+  .foot-chips span{padding:.34rem .68rem;font-size:.76rem}
+  .foot h3{margin-bottom:.65rem}
+  .foot-nav{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .foot-nav a{padding:.62rem .5rem;text-align:center;border-radius:8px;
+    background:rgba(247,240,221,.07);font-size:.92rem}
+  .foot-nav a:hover{transform:none}
+  .foot-contact{display:grid;grid-template-columns:1fr 1fr;gap:.95rem 1rem}
+  .foot-contact h3{grid-column:1/-1;margin-bottom:0}
+  .foot-contact p{margin:0;font-size:.95rem;line-height:1.5;overflow-wrap:anywhere}
+  .foot-contact p:last-child{grid-column:1/-1}
+  .foot-bottom{flex-direction:column;gap:.3rem;margin-top:1.9rem;
+    padding:1rem 0 6.4rem;font-size:.82rem;line-height:1.55}
+  footer::before{font-size:2.55rem;bottom:-.18em}
+}
 </style>
 <script type="application/ld+json">
 {
