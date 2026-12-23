@@ -908,6 +908,24 @@ img{content-visibility:auto}
    Canvas must stay absolute overlay, never layout. */
 .cta>.glow-canvas,.hero>.glow-canvas{position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;display:block;z-index:0;pointer-events:none}
+
+/* GLOW8FIX guaranteed visible motion: CSS glow blobs under WebGL layer.
+   Works even if WebGL blocked, cached shader, or save-data. */
+.css-glow{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:0;pointer-events:none}
+.css-glow i{position:absolute;border-radius:50%;display:block;will-change:transform}
+.css-glow i:nth-child(1){width:62%;aspect-ratio:1;left:-14%;top:-38%;
+  background:radial-gradient(circle,rgba(242,165,65,.62),rgba(242,165,65,0) 68%);
+  animation:glowDrift1 7s ease-in-out infinite alternate}
+.css-glow i:nth-child(2){width:56%;aspect-ratio:1;right:-16%;bottom:-46%;
+  background:radial-gradient(circle,rgba(224,106,31,.58),rgba(224,106,31,0) 68%);
+  animation:glowDrift2 9s ease-in-out infinite alternate}
+.css-glow i:nth-child(3){width:40%;aspect-ratio:1;left:34%;top:22%;
+  background:radial-gradient(circle,rgba(255,196,107,.42),rgba(255,196,107,0) 70%);
+  animation:glowDrift3 6s ease-in-out infinite alternate}
+@keyframes glowDrift1{from{transform:translate(0,0) scale(1)}to{transform:translate(46%,34%) scale(1.22)}}
+@keyframes glowDrift2{from{transform:translate(0,0) scale(1.15)}to{transform:translate(-52%,-38%) scale(.92)}}
+@keyframes glowDrift3{from{transform:translate(-30%,18%) scale(.9);opacity:.55}to{transform:translate(38%,-24%) scale(1.25);opacity:1}}
+@media(prefers-reduced-motion:reduce){.css-glow i{animation:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -1029,7 +1047,7 @@ img{content-visibility:auto}
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero"><div class="css-glow" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="wrap hero-grid">
       <img class="hero-seal" src="assets/logo.webp" alt="" aria-hidden="true" width="116" height="116">
       <div>
@@ -1208,7 +1226,7 @@ img{content-visibility:auto}
 
   <section style="padding-top:0">
     <div class="wrap">
-      <div class="cta">
+      <div class="cta"><div class="css-glow" aria-hidden="true"><i></i><i></i><i></i></div>
         <h2>Mau grill-an kapan?</h2>
         <p>Cek stok buat tanggalmu sekarang. Paket mulai Rp35.000, satuan mulai Rp2.000.</p>
         <div class="row">
