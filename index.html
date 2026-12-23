@@ -437,6 +437,90 @@ details summary::after{position:absolute;right:.2rem;top:50%;translate:0 -50%;fl
 html,body{overflow-x:clip}
 .price-row .price small{color:#6f6450}
 details summary::after{font-size:1.55rem;font-weight:300;width:1.4rem;text-align:center}
+
+/* MOBILE OPTIMIZATION PASS 2026-12-23: mobile-native rules.
+   Thumb-first: 48px targets, sticky chip nav, bottom booking bar, no hover dependence,
+   no horizontal scroll, safe areas, dvh, 16px base to stop iOS zoom, compact hero. */
+@media(max-width:700px){
+  html{scroll-padding-top:118px}
+  body{font-size:16px;-webkit-text-size-adjust:100%}
+  .wrap{width:calc(100% - 2rem)}
+  .nav{flex-wrap:wrap;padding:.55rem 0 .5rem;row-gap:.45rem}
+  .brand{font-size:.95rem;min-height:44px}
+  .brand .logo{width:40px;height:40px}
+  .nav .btn{min-height:44px;padding:.55rem 1.1rem;font-size:.92rem;margin-left:auto}
+  .menu{display:flex;order:3;flex:1 1 100%;gap:.45rem;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding:.15rem .1rem .3rem;margin:0 -.1rem}
+  .menu::-webkit-scrollbar{display:none}
+  .menu a{flex:none;min-height:40px;padding:.45rem .95rem;border:1.5px solid rgba(23,56,36,.28);
+    border-radius:999px;background:rgba(255,253,248,.75);font-size:.88rem;opacity:1}
+  .menu a::after{display:none}
+  .menu a.active{background:var(--olive-950);color:#fff3df;border-color:var(--olive-950)}
+  .hero-grid{gap:1.6rem;padding:2rem 0 2.2rem}
+  .eyebrow{font-size:.68rem;letter-spacing:.1em;padding:.4rem .8rem}
+  h1{font-size:2.3rem;line-height:1.08;margin:.85rem 0}
+  .lead{font-size:1rem;line-height:1.62;margin-bottom:1.25rem}
+  .hero-cta{display:grid;grid-template-columns:1fr;gap:.65rem}
+  .hero-cta .btn{width:100%;min-height:54px;font-size:1rem}
+  .hero-points{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1.3rem}
+  .hero-points div{background:rgba(255,253,248,.08);border:1px solid rgba(255,253,248,.16);
+    border-radius:14px;padding:.65rem .7rem;font-size:.76rem;line-height:1.3}
+  .hero-points b{font-size:.98rem}
+  .hero-card{padding:1.15rem;border-radius:18px;outline-offset:-7px}
+  .hero-card .photo{aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+  .price-row{flex-direction:row;align-items:center;padding:.75rem .3rem;min-height:56px}
+  .price-row .name{font-size:.98rem}
+  .price-row .desc{font-size:.79rem;line-height:1.35}
+  .price-row .price{font-size:1.05rem}
+  .calc{padding:.9rem;border-radius:14px}
+  .calc-pkgs button{min-height:48px;font-size:.95rem}
+  .stepper button{width:48px;height:48px}
+  .calc-total b{font-size:1.55rem}
+  .calc .btn{min-height:54px;font-size:1rem}
+  .marquee{padding:.65rem 0}
+  section{padding:2.6rem 0}
+  .sec-head{margin-bottom:1.5rem}
+  .sec-head h2{font-size:1.72rem;line-height:1.15}
+  .sec-head p{font-size:.97rem}
+  .cards{gap:1.15rem}
+  .card{padding:1.4rem 1.25rem;border-radius:18px;outline-offset:-7px}
+  .card:hover{transform:none}
+  .card .photo{aspect-ratio:16/10;object-fit:cover;border-radius:12px}
+  .card h3{font-size:1.45rem}
+  .big-price{font-size:1.95rem}
+  .card .btn{width:100%;min-height:54px;font-size:1rem}
+  .badge{top:12px;right:12px;font-size:.72rem;padding:.4rem .8rem}
+  .flame-meter{flex-wrap:wrap;row-gap:.3rem}
+  .note{padding:1.2rem;border-radius:16px}
+  .note .btn{width:100%;min-height:52px}
+  .steps{gap:.8rem}
+  .step{padding:1.15rem;border-radius:14px}
+  .step:hover,.rules li:hover{transform:none}
+  .rules li{padding:.95rem 1rem;border-radius:14px}
+  details{padding:1.05rem 1.1rem;border-radius:14px}
+  details summary{min-height:44px;font-size:1rem}
+  .cta{padding:2rem 1.25rem;border-radius:18px;outline-offset:-7px}
+  .cta h2{font-size:1.8rem}
+  .cta .row{display:grid;grid-template-columns:1fr;gap:.65rem}
+  .cta .row .btn{width:100%;min-height:54px}
+  footer{padding:2.2rem 0 7.5rem}
+  .foot{gap:1.3rem}
+  .mobile-bar{left:10px;right:10px;border-radius:16px}
+  .mobile-bar a{min-height:52px;padding:.85rem 1.3rem;font-size:1rem}
+}
+@media(max-width:380px){
+  h1{font-size:2.02rem}
+  .brand span{font-size:.9rem}
+  .brand small{display:none}
+  .hero-points{grid-template-columns:1fr 1fr}
+  .hero-points div:last-child{grid-column:span 2}
+  .price-row .desc{display:none}
+  .calc-total b{font-size:1.4rem}
+}
+@media(hover:none){
+  .btn:hover,.card:hover,.step:hover,.rules li:hover{transform:none}
+  .btn:active,.calc-pkgs button:active,.stepper button:active,.menu a:active{transform:scale(.97)}
+}
 </style>
 <script type="application/ld+json">
 {
