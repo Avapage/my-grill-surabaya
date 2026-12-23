@@ -973,6 +973,10 @@ details[open] summary{color:var(--flame-deep,#b23815)}
   .step.in .num,.sec-head.flash::after{animation:none}
   .mobile-bar,.card{transition:none}
 }
+
+/* USEFUL2 desktop floating booking pill also hides over CTA/footer */
+.float-wa{transition:transform .45s var(--ease),opacity .35s ease}
+.float-wa.bar-hidden{transform:translateY(160%)!important;opacity:0;pointer-events:none}
 </style>
 <script type="application/ld+json">
 {
@@ -1413,7 +1417,8 @@ onScroll();
     const a=links["#"+e.target.id];a&&a.classList.add("active");}}),{rootMargin:"-38% 0px -55% 0px"});
   secs.forEach(s=>spy.observe(s));
   const bar=document.querySelector(".mobile-bar");
-  if(bar){const onB=()=>bar.classList.toggle("show",window.scrollY>520);
+  const floatBtn=document.querySelector(".float-wa");
+  if(bar||floatBtn){const onB=()=>bar.classList.toggle("show",window.scrollY>520);
     window.addEventListener("scroll",onB,{passive:true});onB();}
   document.querySelectorAll("details").forEach(d=>{
     const body=d.querySelector(".faq-body");if(!body)return;
@@ -1635,10 +1640,12 @@ onScroll();
   sync("mate");
   // 3) Bottom bar hides over CTA and footer so it never covers booking buttons
   const bar=document.querySelector(".mobile-bar");
-  if(bar){
+  const floatBtn=document.querySelector(".float-wa");
+  if(bar||floatBtn){
     const ioBar=new IntersectionObserver(es=>{
       const anyVisible=es.some(e=>e.isIntersecting);
-      bar.classList.toggle("bar-hidden",anyVisible);
+      bar&&bar.classList.toggle("bar-hidden",anyVisible);
+      floatBtn&&floatBtn.classList.toggle("bar-hidden",anyVisible);
     },{threshold:.12});
     document.querySelectorAll(".cta,footer").forEach(el=>ioBar.observe(el));
   }
