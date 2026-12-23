@@ -977,6 +977,19 @@ details[open] summary{color:var(--flame-deep,#b23815)}
 /* USEFUL2 desktop floating booking pill also hides over CTA/footer */
 .float-wa{transition:transform .45s var(--ease),opacity .35s ease}
 .float-wa.bar-hidden{transform:translateY(160%)!important;opacity:0;pointer-events:none}
+
+/* GLASS HEADER owner order: atas agak transparan, modern.
+   Frosted cream glass over content, firms up slightly on scroll. */
+header{background:rgba(247,240,221,.66)!important;
+  backdrop-filter:blur(16px) saturate(1.5)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5)!important;
+  border-bottom:1px solid rgba(23,56,36,.14)!important;
+  transition:background .35s ease,box-shadow .35s ease}
+header.scrolled{background:rgba(247,240,221,.82)!important;
+  box-shadow:0 12px 32px -18px rgba(13,36,21,.35)}
+@supports not (backdrop-filter:blur(1px)){
+  header{background:rgba(247,240,221,.94)!important}
+}
 </style>
 <script type="application/ld+json">
 {
