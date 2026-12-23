@@ -718,6 +718,20 @@ body{background:linear-gradient(180deg,#f8f1de,#f5ecd6)}
   .hero::after{font-size:4.2rem;-webkit-text-stroke-width:1.4px}
   #paket+section{background-size:100% 28px,28px 100%,auto}
 }
+
+/* BG3FIX root cause: hero::after inherited orb width/height/blur/background/animation
+   from the original glow layer, turning the watermark into the bloom itself. Reset all. */
+.hero::after{width:auto;height:auto;border-radius:0;filter:none;background:none;animation:none;
+  z-index:0;opacity:1}
+.marquee{background:#0d2415}
+#paket,#paket+section,#satuan{background:
+  linear-gradient(rgba(23,56,36,.05) 1px,transparent 1px) 0 0/100% 34px,
+  linear-gradient(90deg,rgba(23,56,36,.05) 1px,transparent 1px) 0 0/34px 100%,
+  #f8f1de}
+#faq{background:#f8f1de}
+@media(max-width:700px){
+  #paket,#paket+section,#satuan{background-size:100% 28px,28px 100%,auto}
+}
 </style>
 <script type="application/ld+json">
 {
