@@ -845,6 +845,22 @@ footer{background:
   repeating-linear-gradient(90deg,rgba(18,53,31,.055) 0 1px,transparent 1px 28px),
   radial-gradient(rgba(178,56,21,.07) 1px,transparent 1.6px) 0 0/28px 28px,
   #f7efda!important}
+
+/* PERF PASS owner order: bagus, informatif, lancar di semua device.
+   Same look, cheaper paint: no blend-mode grain, no backdrop blur,
+   GPU transforms only, capped ambient work on small screens. */
+body::before{mix-blend-mode:normal;opacity:.035;transform:translateZ(0);contain:strict}
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.hero-card .photo{will-change:transform}
+.marquee-track{will-change:transform}
+img{content-visibility:auto}
+@media(max-width:700px){
+  body::before{opacity:.025}
+  .hero-card .photo{animation-duration:20s}
+}
+@media(prefers-reduced-data:reduce){
+  body::before{display:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -984,7 +1000,7 @@ footer{background:
         </div>
       </div>
       <div class="hero-card" aria-label="Ringkasan harga">
-        <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297">
+        <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" fetchpriority="high" decoding="async">
         <h2>Pilihan paling dicari</h2>
         <div class="price-row level-light" role="button" tabindex="0" aria-label="Pilih Paket Basic">
           <div><div class="name">Paket Basic</div><div class="desc">Perlengkapan inti buat grill-an simpel</div></div>
@@ -1031,7 +1047,7 @@ footer{background:
       </div>
       <div class="cards">
         <article class="card">
-          <img class="photo" src="assets/paket-basic.jpg" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy">
+          <img class="photo" src="assets/paket-basic.jpg" alt="Paket Basic: kompor portable, grill pan, Tokai gas, capitan, dan sumpit" width="444" height="295" loading="lazy" decoding="async">
           <h3>Paket Basic</h3>
           <p class="sub">Buat grill-an simpel berdua atau bertiga.</p>
           <div class="big-price">Rp35.000 <small>/ sewa</small></div>
@@ -1047,7 +1063,7 @@ footer{background:
         </article>
         <article class="card featured">
           <span class="badge">Paling lengkap</span>
-          <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy">
+          <img class="photo" src="assets/paket-grill-mate.jpg" alt="Paket Grill Mate: kompor portable, grill pan, Tokai gas, capitan, kuas, piring, dan mangkok" width="444" height="297" loading="lazy" decoding="async">
           <h3>Grill Mate</h3>
           <p class="sub">Paket andalan buat kumpul bareng teman dan keluarga.</p>
           <div class="big-price">Rp45.000 <small>/ sewa</small></div>
@@ -1349,7 +1365,7 @@ onScroll();
     });
     // ambient embers from the base, slow
     setInterval(()=>{
-      if(document.hidden||window.scrollY>760)return;
+      if(document.hidden||window.scrollY>760||hero.querySelectorAll(".ember").length>14)return;
       const s=document.createElement("span"),size=2.5+Math.random()*4;
       s.className="ember";s.style.width=s.style.height=size+"px";
       s.style.left=(Math.random()*hero.clientWidth)+"px";
@@ -1357,7 +1373,7 @@ onScroll();
       s.style.setProperty("--drift",((Math.random()*70)-35)+"px");
       s.style.animationDuration=(2.6+Math.random()*1.8)+"s";
       hero.appendChild(s);setTimeout(()=>s.remove(),4800);
-    },420);
+    },760);
   }
   const clock=document.getElementById("sby-clock");
   if(clock){
