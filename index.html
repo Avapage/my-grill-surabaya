@@ -810,6 +810,35 @@ h1 .line:nth-child(2)>span{animation-delay:.12s}
   .flame-mark,.hero-card .photo,.clock-dot,.cta .btn-light{animation:none}
   .ember{display:none}
 }
+
+/* BG4FIX background as scenery: layered hills silhouette, film grain, vignette,
+   section watermarks. Still flat ink, no glow bloom. */
+body::before{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.9%27%20numOctaves%3D%272%27%2F%3E%3CfeColorMatrix%20type%3D%27saturate%27%20values%3D%270%27%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%27160%27%20height%3D%27160%27%20filter%3D%27url%28%2523n%29%27%20opacity%3D%27.55%27%2F%3E%3C%2Fsvg%3E");mix-blend-mode:multiply}
+.hero{background:
+  radial-gradient(900px 520px at 88% -18%,rgba(242,165,65,.16),transparent 62%),
+  radial-gradient(760px 520px at -12% 118%,rgba(46,94,58,.5),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(247,240,221,.028) 0 2px,transparent 2px 14px),
+  linear-gradient(165deg,#122e1c,#0d2415 58%,#0a1e11)}
+.hero::before{display:block!important;content:"";position:absolute;left:0;right:0;bottom:0;height:190px;
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%20220%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%2C150%20C240%2C90%20420%2C190%20720%2C140%20C1020%2C90%201200%2C170%201440%2C110%20L1440%2C220%20L0%2C220%20Z%27%20fill%3D%27%2523081a0f%27%2F%3E%3Cpath%20d%3D%27M0%2C150%20C240%2C90%20420%2C190%20720%2C140%20C1020%2C90%201200%2C170%201440%2C110%27%20fill%3D%27none%27%20stroke%3D%27%2523e06a1f%27%20stroke-width%3D%273%27%20opacity%3D%27.55%27%2F%3E%3Cpath%20d%3D%27M0%2C185%20C260%2C140%20520%2C215%20820%2C175%20C1080%2C140%201260%2C200%201440%2C160%20L1440%2C220%20L0%2C220%20Z%27%20fill%3D%27%2523051009%27%20opacity%3D%27.85%27%2F%3E%3C%2Fsvg%3E") bottom center/100% 100% no-repeat;pointer-events:none;z-index:0;opacity:.95}
+#paket{position:relative;overflow:hidden}
+#paket::before{content:"GRILL";position:absolute;right:-.12em;top:.02em;font-family:Fraunces,serif;
+  font-weight:800;font-size:clamp(6rem,17vw,15rem);line-height:1;letter-spacing:.04em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(178,56,21,.16);pointer-events:none;z-index:0}
+#paket .wrap,#satuan .wrap{position:relative;z-index:1}
+#cara-sewa{background:
+  radial-gradient(rgba(178,56,21,.08) 1.2px,transparent 1.8px) 0 0/24px 24px,
+  linear-gradient(180deg,#f0e3c2,#e9d8ae)!important}
+footer{background:
+  radial-gradient(700px 380px at 90% -30%,rgba(242,165,65,.13),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(247,240,221,.03) 0 2px,transparent 2px 14px),
+  #0a1e11}
+@media(max-width:700px){
+  .hero::before{height:120px}
+  #paket::before{font-size:5.2rem}
+}
+@media(prefers-reduced-motion:reduce){body::before{opacity:.03}}
 </style>
 <script type="application/ld+json">
 {
