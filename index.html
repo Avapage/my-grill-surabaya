@@ -990,6 +990,24 @@ header.scrolled{background:rgba(247,240,221,.82)!important;
 @supports not (backdrop-filter:blur(1px)){
   header{background:rgba(247,240,221,.94)!important}
 }
+
+/* GLASS2 owner: mana belum. Sticky header had nothing behind it at rest,
+   so transparency was invisible. Now fixed overlay: hero glow shows
+   through frosted glass immediately, hero padded to compensate. */
+header{position:fixed!important;top:0;left:0;right:0;z-index:60;
+  background:rgba(247,240,221,.56)!important;
+  backdrop-filter:blur(18px) saturate(1.6)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6)!important}
+header.scrolled{background:rgba(247,240,221,.74)!important}
+.hero-grid{padding-top:calc(3.1rem + 76px)}
+@media(max-width:700px){
+  .hero-grid{padding-top:calc(1.9rem + 124px)}
+  .menu a{background:rgba(255,253,248,.55)}
+  .menu a.active{background:var(--olive-950)}
+}
+@supports not (backdrop-filter:blur(1px)){
+  header{background:rgba(247,240,221,.95)!important}
+}
 </style>
 <script type="application/ld+json">
 {
