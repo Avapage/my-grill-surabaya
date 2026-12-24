@@ -1214,6 +1214,36 @@ h1 .line:nth-child(2)>span{animation-delay:.03s}
   .gallery-tile{flex:0 0 78%;scroll-snap-align:start}
   .foot-info-bar{grid-template-columns:1fr;gap:.7rem;margin-bottom:1.9rem}
 }
+
+/* NO-LINES owner 2026-12-24 screenshot: hilangkan garis-garisnya.
+   Decorative line systems removed sitewide: hero and footer pinstripes,
+   ruled paper bands, eyebrow and section label rules, hero stat rules,
+   Cara Sewa dividers, header hairline, accent bars. Card and button
+   borders stay, they are structure not decoration. */
+.hero{background:
+  radial-gradient(900px 520px at 88% -18%,rgba(242,165,65,.16),transparent 62%),
+  radial-gradient(760px 520px at -12% 118%,rgba(46,94,58,.5),transparent 62%),
+  linear-gradient(165deg,#122e1c,#0d2415 58%,#0a1e11)}
+footer{background:
+  radial-gradient(700px 380px at 90% -30%,rgba(242,165,65,.13),transparent 62%),
+  #0a1e11}
+#paket,#paket+section,#satuan{background:
+  radial-gradient(rgba(178,56,21,.07) 1px,transparent 1.6px) 0 0/28px 28px,
+  #f7efda!important}
+.eyebrow::before,.sec-head .tag::before,.sec-head.flash::after,.step::before{display:none!important}
+.hero-points div{border-top:none!important;padding-top:.2rem}
+.steps{border-top:none!important}
+.step+.step{border-left:none!important;border-top:none!important}
+#cara-sewa{border-top:none!important;border-bottom:none!important}
+header{border-bottom:none!important;box-shadow:none!important}
+.marquee{border-top:none!important}
+.note{border-left:2px solid var(--olive-950)}
+.cta{border-top:2px solid var(--olive-950)}
+
+/* MOBILE-BAR-SIMPLE owner 2026-12-24: default cukup tombol Booking saja,
+   konteks harga dan paket baru muncul setelah pengunjung klik pilihan paket. */
+.mobile-bar.bar-simple .mb-price{display:none}
+.mobile-bar.bar-simple a{flex:1;margin-left:0;text-align:center}
 </style>
 <script type="application/ld+json">
 {
@@ -1686,7 +1716,7 @@ h1 .line:nth-child(2)>span{animation-delay:.03s}
   Booking
 </a>
 
-<div class="mobile-bar" aria-label="Booking cepat">
+<div class="mobile-bar bar-simple" aria-label="Booking cepat">
   <div class="mb-price"><b>Mulai Rp35.000</b><span>Paket Basic, Surabaya</span></div>
   <a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking</a>
 </div>
@@ -1764,7 +1794,10 @@ onScroll();
         a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText(pkg,d,amount));
       });
       const mobileBook=document.querySelector(".mobile-bar a[data-booking]");
-      if(mobileBook)mobileBook.href=bookEl.href;
+      const mobileBar=document.querySelector(".mobile-bar");
+      if(mobileBook)mobileBook.href=(mobileBar&&mobileBar.classList.contains("bar-simple"))
+        ?"https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo, saya mau sewa alat grill.")
+        :bookEl.href;
     }
     document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.calcPkg===cur)));
     document.querySelectorAll(".price-row").forEach((r,i)=>r.classList.toggle("selected",(cur==="basic"&&i===0)||(cur==="mate"&&i===1)));
@@ -2013,9 +2046,16 @@ onScroll();
   const barSub=document.querySelector(".mobile-bar .mb-price span");
   const INFO={basic:["Mulai Rp35.000","Paket Basic, Surabaya",0],
               mate:["Rp45.000","Grill Mate, Surabaya",1]};
-  function sync(pkg){
+  const mobileBarEl=document.querySelector(".mobile-bar");
+  const mobileBookEl=document.querySelector(".mobile-bar a[data-booking]");
+  function sync(pkg,reveal){
     const info=INFO[pkg]; if(!info) return;
     cards.forEach((c,i)=>c.classList.toggle("sync-selected",i===info[2]));
+    if(reveal&&mobileBarEl){
+      mobileBarEl.classList.remove("bar-simple");
+      const calcBook=document.querySelector("#calc-book");
+      if(mobileBookEl&&calcBook)mobileBookEl.href=calcBook.href;
+    }
     if(barPrice && barPrice.textContent!==info[0]){
       barPrice.textContent=info[0];
       if(barSub) barSub.textContent=info[1];
@@ -2025,11 +2065,16 @@ onScroll();
     }
   }
   document.querySelectorAll("[data-calc-pkg]").forEach(b=>
-    b.addEventListener("click",()=>sync(b.dataset.calcPkg)));
+    b.addEventListener("click",()=>sync(b.dataset.calcPkg,true)));
   document.querySelectorAll(".price-row").forEach((r,i)=>{
-    if(i<2) r.addEventListener("click",()=>sync(i===0?"basic":"mate"));
+    if(i<2) r.addEventListener("click",()=>sync(i===0?"basic":"mate",true));
   });
-  cards.forEach((c,i)=>c.addEventListener("click",()=>sync(i===0?"basic":"mate")));
+  cards.forEach((c,i)=>c.addEventListener("click",()=>sync(i===0?"basic":"mate",true)));
+  document.querySelectorAll("[data-days]").forEach(b=>
+    b.addEventListener("click",()=>{
+      const pressed=document.querySelector("[data-calc-pkg][aria-pressed='true']");
+      sync(pressed?pressed.dataset.calcPkg:"mate",true);
+    }));
   sync("mate");
   // 3) Bottom bar hides over CTA and footer so it never covers booking buttons
   const bar=document.querySelector(".mobile-bar");
