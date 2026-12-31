@@ -1417,27 +1417,6 @@ section:not(#satuan){content-visibility:auto;contain-intrinsic-size:auto 640px}
 .sat-summary b{font-size:1.05rem}
 .sat-summary span{color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.45}
 .sat-summary .btn{margin-top:.4rem;text-align:center}
-.kit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.1rem;align-items:start}
-.kit-card{background:#fffdf4;border:1.5px solid rgba(23,56,36,.28);border-radius:16px;padding:1.25rem}
-.kit-card h3{margin:0 0 .6rem}
-.kit-card p{color:var(--muted);line-height:1.55;margin:0}
-.kit-people{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
-.kit-people button,.gallery-filters button{font:inherit;font-weight:800;min-height:44px;
-  padding:.5rem .9rem;border-radius:999px;border:1.5px solid rgba(23,56,36,.35);
-  background:#fff;color:var(--olive-950);cursor:pointer;
-  transition:background .16s cubic-bezier(.22,1,.36,1),color .16s,transform .12s cubic-bezier(.22,1,.36,1)}
-.kit-people button[aria-pressed="true"],.gallery-filters button[aria-pressed="true"]{
-  background:var(--olive-950);color:#fff;border-color:var(--olive-950)}
-.kit-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
-.kit-list li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(23,56,36,.22);
-  padding-bottom:.4rem;font-weight:600}
-.kit-list li b{color:var(--flame-deep)}
-.kit-budget{margin-top:1rem!important;font-weight:800;color:var(--olive-950)!important;font-size:1.02rem}
-.kit-note{font-size:.86rem;margin:.45rem 0 1rem!important}
-.kit-marinades{display:grid;gap:1.1rem}
-.kit-check label{display:flex;gap:.6rem;align-items:flex-start;padding:.42rem 0;font-weight:600;cursor:pointer}
-.kit-check input{width:20px;height:20px;accent-color:var(--flame-mid);flex:none;margin-top:.1rem}
-.kit-check label:has(input:checked){color:var(--muted);text-decoration:line-through}
 .steps{position:relative}
 .steps-progress{position:absolute;top:-4px;left:0;right:0;height:4px;border-radius:99px;
   background:rgba(23,56,36,.16);overflow:hidden}
@@ -1463,8 +1442,7 @@ body.reduce-motion .ember,body.reduce-motion .glow-canvas{display:none!important
 body.reduce-motion .reveal{opacity:1!important;transform:none!important}
 @media(max-width:700px){
   .satuan-config{grid-template-columns:1fr}
-  .kit-grid{grid-template-columns:1fr}
-  .sat-summary{position:static;width:100%}
+    .sat-summary{position:static;width:100%}
   .calc-date{align-items:stretch;flex-direction:column;gap:.35rem}
   .calc-date input{width:100%}
   .steps-progress{display:none}
@@ -1528,6 +1506,16 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
   .satuan-config .sat-stepper button,.satuan-config .sat-row,.satuan-config .sat-check{transition:none}
   .satuan-config .sat-stepper button:not(:disabled):active{transform:none}
 }
+
+/* RESEP INVITE 2027-01-01: kit moved to /resep subpage */
+.resep-invite{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;justify-content:space-between;
+  background:var(--olive-950);color:#fff;text-decoration:none;border-radius:16px;padding:1.1rem 1.3rem;
+  transition:transform .15s ease-out,box-shadow .2s ease-out;-webkit-tap-highlight-color:transparent}
+.resep-invite b{color:#ffc46b}
+.resep-invite-cta{font-weight:800;color:#ffc46b;white-space:nowrap}
+.resep-invite:active{transform:scale(.99)}
+@media(hover:hover) and (pointer:fine){.resep-invite:hover{box-shadow:0 14px 34px rgba(13,36,21,.28)}}
+@media(min-width:701px) and (max-width:980px){.menu a[href="/resep"]{display:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -1705,7 +1693,7 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
       <a href="#paket">Paket</a>
       <a href="#satuan">Satuan</a>
       <a href="#cara-sewa">Cara Sewa</a>
-      <a href="#grill-kit">Grill-an Kit</a>
+      <a href="/resep">Kalkulator &amp; Resep</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking</a>
@@ -1820,6 +1808,15 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
   </section>
 
 
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <a class="resep-invite" href="/resep">
+        <span><b>Bingung hitung bahan?</b> Kalkulator porsi, checklist belanja, dan resep marinasi ada di halaman Kalkulator &amp; Resep.</span>
+        <span class="resep-invite-cta">Buka Kalkulator &amp; Resep &rarr;</span>
+      </a>
+    </div>
+  </section>
+
   <section id="satuan" style="padding-top:0">
     <div class="wrap">
       <div class="note" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
@@ -1884,43 +1881,6 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
           <b>@mygrillsurabaya</b>
           <span>Lihat katalog, dokumentasi, dan aktivitas My Grill di Instagram sebelum booking.</span>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="grill-kit" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="tag">Grill-an Kit</span>
-        <h2>Biar grill-an kamu sukses, bukan cuma alatnya nyampe</h2>
-        <p>Hitung porsi, siapkan bahan, pilih marinasi. Checklist-nya bisa dikirim ke WhatsApp buat belanja bareng teman.</p>
-      </div>
-      <div class="kit-grid">
-        <div class="kit-card kit-portion">
-          <h3>Kalkulator porsi</h3>
-          <div class="kit-people" role="group" aria-label="Jumlah orang">
-            <button type="button" data-people="2" aria-pressed="true">2 orang</button>
-            <button type="button" data-people="4" aria-pressed="false">4 orang</button>
-            <button type="button" data-people="6" aria-pressed="false">6 orang</button>
-            <button type="button" data-people="8" aria-pressed="false">8 orang</button>
-          </div>
-          <ul class="kit-list" id="kit-list"></ul>
-          <p class="kit-budget" id="kit-budget"></p>
-          <p class="kit-note">Estimasi kasar buat belanja bahan, harga pasar dan selera tiap orang bisa beda. Lebih baik sisa sedikit daripada kurang di tengah acara.</p>
-          <button type="button" class="btn btn-primary" id="kit-send">Kirim checklist ini ke WA</button>
-        </div>
-        <div class="kit-marinades">
-          <article class="kit-card"><h3>Marinasi madu bawang</h3><p><b>Buat ayam dan sosis.</b> Kecap manis 4 sdm, madu 1 sdm, bawang putih halus 3 siung, lada dan garam secukupnya. Diamkan 30 menit, oles lagi pas dibakar biar mengkilap.</p></article>
-          <article class="kit-card"><h3>Marinasi lada hitam</h3><p><b>Buat daging sapi slice.</b> Saus tiram 3 sdm, kecap asin 1 sdm, lada hitam tumbuk kasar 1 sdt, minyak wijen 1 sdt. Cukup 15 menit, jangan kelamaan biar daging tetap juicy.</p></article>
-          <article class="kit-card"><h3>Marinasi pedas segar</h3><p><b>Buat seafood dan jagung.</b> Cabai rawit halus, bawang putih, perasan jeruk nipis, garam, dan sedikit gula. Oles tipis saja, bakar cepat di api sedang.</p></article>
-          <article class="kit-card kit-check"><h3>Checklist sebelum mulai</h3>
-            <label><input type="checkbox"> Bahan sudah keluar dari kulkas 15 menit</label>
-            <label><input type="checkbox"> Saus oles dan saus cocol siap</label>
-            <label><input type="checkbox"> Piring, capitan, dan tisu di dekat grill</label>
-            <label><input type="checkbox"> Area terbuka atau ventilasi bagus</label>
-            <label><input type="checkbox"> Kantong sampah siap, biar bersih-bersih gampang</label>
-          </article>
-        </div>
       </div>
     </div>
   </section>
@@ -2025,7 +1985,7 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
           <a href="#paket">Paket dan Harga</a>
           <a href="#satuan">Sewa Satuan</a>
           <a href="#cara-sewa">Cara Sewa</a>
-          <a href="#grill-kit">Grill-an Kit</a>
+          <a href="/resep">Kalkulator &amp; Resep</a>
           <a href="#faq">FAQ</a>
         </nav>
       </div>
@@ -2570,38 +2530,6 @@ onScroll();
       }));
   });
   renderSatuan();
-  // 3) Grill-an Kit portion calculator
-  const kitList=document.getElementById("kit-list");
-  const kitBudget=document.getElementById("kit-budget");
-  let people=2;
-  function kitRows(n){
-    const kg=v=>(Math.round(v*10)/10).toString().replace(".",",")+" kg";
-    return [
-      ["Daging atau ayam",kg(n*0.2)],
-      ["Sosis atau bakso bakar",(n*2)+" pcs"],
-      ["Jagung manis",Math.ceil(n/2)+" buah"],
-      ["Sayur pendamping (selada, timun, tomat)",kg(n*0.1)],
-      ["Saus oles dan saus cocol",(Math.ceil(n/2))+" botol kecil"],
-      ["Nasi atau roti",n+" porsi"],
-      ["Minuman dingin",(n+2)+" gelas atau botol"]
-    ];
-  }
-  function renderKit(){
-    if(!kitList)return;
-    kitList.innerHTML=kitRows(people).map(r=>"<li><span>"+r[0]+"</span><b>"+r[1]+"</b></li>").join("");
-    if(kitBudget)kitBudget.textContent="Estimasi belanja bahan: "+fmtRp(people*35000)+" sampai "+fmtRp(people*60000)+" buat "+people+" orang.";
-    document.querySelectorAll("[data-people]").forEach(b=>
-      b.setAttribute("aria-pressed",String(parseInt(b.dataset.people,10)===people)));
-  }
-  document.querySelectorAll("[data-people]").forEach(b=>
-    b.addEventListener("click",()=>{people=parseInt(b.dataset.people,10);renderKit();}));
-  renderKit();
-  const kitSend=document.getElementById("kit-send");
-  if(kitSend)kitSend.addEventListener("click",()=>{
-    const lines=kitRows(people).map(r=>"- "+r[0]+": "+r[1]).join("\n");
-    const text="Checklist grill-an buat "+people+" orang:\n"+lines+"\nEstimasi belanja bahan: "+fmtRp(people*35000)+" sampai "+fmtRp(people*60000)+".\nAlatnya sewa di My Grill Surabaya, booking via WhatsApp 0851-1733-1650.";
-    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
-  });
   // 4a) Scroll-story steps progress
   const stepsEl=document.querySelector(".steps");
   const fill=document.getElementById("steps-progress-fill");

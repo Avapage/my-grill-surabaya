@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Bahan dan Resep Marinasi Grill | My Grill Surabaya</title>
+<meta name="description" content="Hitung porsi bahan grill-an buat 2 sampai 8 orang, checklist belanja interaktif, dan resep marinasi madu bawang, lada hitam, pedas segar. Sewa alat grill di Surabaya mulai Rp35.000 per hari.">
+<link rel="canonical" href="https://my-grill-surabaya.netlify.app/resep">
+<meta property="og:title" content="Kalkulator Bahan dan Resep Marinasi Grill | My Grill Surabaya">
+<meta property="og:description" content="Biar grill-an kamu sukses, bukan cuma alatnya nyampe. Hitung porsi, checklist belanja, marinasi berskala otomatis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://my-grill-surabaya.netlify.app/resep">
+<meta property="og:image" content="https://my-grill-surabaya.netlify.app/assets/sewa-alat-grill-surabaya-grill-mate.jpg">
+<link rel="icon" href="assets/logo-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--olive-950:#0d2415;--paper:#f7f0dd;--cream:#fffdf4;--flame-mid:#e06a1f;--flame-deep:#b23815;--amber:#f2a541;--muted:#5c5340;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:#1d2a1e;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(13,36,21,.86);backdrop-filter:blur(14px);color:#fff}
+.nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:Fraunces,serif;font-weight:700;font-size:1.05rem}
+.brand img{border-radius:50%;background:#fff}
+.brand small{display:block;font-family:Archivo,sans-serif;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.nav-links{margin-left:auto;display:flex;gap:1.1rem;align-items:center;font-weight:700;font-size:.92rem}
+.nav-links a{text-decoration:none;opacity:.92}
+.nav-links .btn{padding:.55rem 1.1rem;min-height:44px}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--flame-mid),var(--flame-deep));color:#fff;
+  text-decoration:none;font-weight:800;padding:.85rem 1.3rem;border-radius:12px;border:none;font:inherit;cursor:pointer;
+  min-height:52px;transition:transform .15s ease-out;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.btn-light{background:var(--paper);color:var(--olive-950)}
+.hero{position:relative;overflow:hidden;color:#fff;padding:3.2rem 0 2.6rem;
+  background:radial-gradient(900px 520px at 85% -20%,rgba(242,165,65,.35),transparent 62%),
+  radial-gradient(760px 560px at -15% 115%,rgba(46,94,58,.65),transparent 62%),
+  linear-gradient(165deg,#122e1c,#0d2415 58%,#081a0f);
+  background-size:170% 170%,170% 170%,100% 100%;animation:sheen 9s ease-in-out infinite alternate}
+@keyframes sheen{0%{background-position:0% 0%,100% 100%,0 0}100%{background-position:100% 55%,0% 35%,0 0}}
+.hero .glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
+.hero .glow i{position:absolute;border-radius:50%;filter:blur(20px) saturate(1.4);opacity:.85}
+.hero .glow i:nth-child(1){width:62%;aspect-ratio:1;left:-14%;top:-42%;
+  background:radial-gradient(circle,rgba(255,196,107,.85),transparent 70%);animation:drift1 7s ease-in-out infinite alternate}
+.hero .glow i:nth-child(2){width:56%;aspect-ratio:1;right:-16%;bottom:-52%;
+  background:radial-gradient(circle,rgba(255,122,45,.72),transparent 72%);animation:drift2 8.5s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate3d(-6vw,-4vh,0) scale(1)}to{transform:translate3d(24vw,14vh,0) scale(1.3)}}
+@keyframes drift2{from{transform:translate3d(8vw,8vh,0) scale(1.2)}to{transform:translate3d(-22vw,-14vh,0) scale(.92)}}
+.hero .wrap{position:relative;z-index:1}
+.back{display:inline-block;font-weight:800;color:var(--amber);text-decoration:none;margin-bottom:1.1rem}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:800;color:#ffc46b}
+h1{font-family:Fraunces,serif;font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:.5rem 0 .8rem;max-width:16ch}
+h1 .hl{color:var(--amber);font-style:italic}
+.hero p{max-width:58ch;color:rgba(255,255,255,.9);font-size:1.05rem;margin:0}
+main{padding:2.4rem 0 4rem}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.1rem;align-items:start}
+.card{background:var(--cream);border:1.5px solid rgba(23,56,36,.28);border-radius:16px;padding:1.3rem}
+.card h2,.card h3{font-family:Fraunces,serif;margin:0 0 .6rem}
+.card p{color:var(--muted);margin:0;line-height:1.55}
+.people,.styles{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.people button,.styles button{font:inherit;font-weight:800;min-height:44px;padding:.5rem .95rem;border-radius:999px;
+  border:1.5px solid rgba(23,56,36,.35);background:#fff;color:var(--olive-950);cursor:pointer;
+  transition:background .16s var(--ease),color .16s,transform .15s ease-out;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.people button:active,.styles button:active{transform:scale(.96)}
+.people button[aria-pressed="true"],.styles button[aria-pressed="true"]{background:var(--olive-950);color:#fff;border-color:var(--olive-950)}
+.label{font-weight:800;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--flame-deep)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.list li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(23,56,36,.22);padding-bottom:.4rem;font-weight:600}
+.list li b{color:var(--flame-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.budget{margin-top:1rem;font-weight:800;color:var(--olive-950);font-size:1.02rem}
+.note{font-size:.86rem;color:var(--muted);margin:.45rem 0 1rem}
+.stack{display:grid;gap:1.1rem}
+.check label{display:flex;gap:.6rem;align-items:flex-start;padding:.42rem 0;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--flame-mid);flex:none;margin-top:.1rem}
+.check label:has(input:checked){color:var(--muted);text-decoration:line-through}
+.scale-note{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.cta{margin-top:1.4rem;position:relative;overflow:hidden;border-radius:20px;color:#fff;padding:2rem;
+  background:radial-gradient(700px 420px at 90% -30%,rgba(242,165,65,.4),transparent 62%),
+  linear-gradient(150deg,#14351f,#0d2415)}
+.cta h2{font-family:Fraunces,serif;margin:0 0 .5rem;font-size:1.8rem}
+.cta p{color:rgba(255,255,255,.9);max-width:56ch;margin:0 0 1.2rem}
+.cta .row{display:flex;flex-wrap:wrap;gap:.7rem}
+footer{background:var(--olive-950);color:rgba(247,243,232,.85);padding:2rem 0 6.5rem;font-size:.93rem}
+footer a{color:#fff;font-weight:700}
+.float-wa{position:fixed;right:16px;bottom:16px;z-index:60;background:#1da851;color:#fff;text-decoration:none;
+  font-weight:800;padding:.9rem 1.25rem;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.3);min-height:52px;
+  display:flex;align-items:center;transition:transform .15s ease-out}
+.float-wa:active{transform:scale(.96)}
+@media(max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+  .hero{padding:2.4rem 0 2rem}
+  .cta{padding:1.4rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero,.hero .glow i{animation:none}
+  .btn,.people button,.styles button,.float-wa{transition:none}
+}
+
+.recipe .list{margin:.8rem 0}
+.steps-list{margin:.6rem 0 0;padding-left:1.2rem;display:grid;gap:.45rem;color:var(--muted)}
+.steps-list li{line-height:1.55}
+.source{font-size:.82rem;margin-top:.8rem!important}
+.source a{font-weight:700;color:var(--flame-deep)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="assets/logo.webp" alt="Logo My Grill Surabaya" width="44" height="44"><span>My Grill Surabaya<small>Sewa Alat Grill</small></span></a>
+    <nav class="nav-links" aria-label="Utama">
+      <a href="/#paket">Paket dan Harga</a>
+      <a href="/#satuan">Satuan</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn" href="https://wa.me/6285117331650?text=Halo%2C%20saya%20mau%20sewa%20alat%20grill." target="_blank" rel="noopener">Booking</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero"><div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <a class="back" href="/#paket">&larr; Kembali ke Paket dan Harga</a>
+    <div class="eyebrow">Kalkulator dan Resep</div>
+    <h1>Biar grill-an kamu sukses, <span class="hl">bukan cuma alatnya nyampe.</span></h1>
+    <p>Hitung porsi bahan, siapkan checklist belanja, pilih marinasi yang takarannya menyesuaikan jumlah orang. Checklist-nya bisa dikirim ke WhatsApp buat belanja bareng teman.</p>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>Kalkulator bahan</h2>
+        <div class="label">Jumlah orang</div>
+        <div class="people" role="group" aria-label="Jumlah orang">
+          <button type="button" data-people="2" aria-pressed="true">2 orang</button>
+          <button type="button" data-people="4" aria-pressed="false">4 orang</button>
+          <button type="button" data-people="6" aria-pressed="false">6 orang</button>
+          <button type="button" data-people="8" aria-pressed="false">8 orang</button>
+        </div>
+        <div class="label">Gaya grill</div>
+        <div class="styles" role="group" aria-label="Gaya grill">
+          <button type="button" data-style="santai" aria-pressed="true">BBQ santai</button>
+          <button type="button" data-style="korea" aria-pressed="false">Korean BBQ</button>
+          <button type="button" data-style="sate" aria-pressed="false">Sate dan bakar</button>
+        </div>
+        <ul class="list" id="kit-list"></ul>
+        <p class="budget" id="kit-budget"></p>
+        <p class="note">Estimasi kasar buat belanja bahan, harga pasar dan selera tiap orang bisa beda. Lebih baik sisa sedikit daripada kurang di tengah acara.</p>
+        <button type="button" class="btn" id="kit-send">Kirim checklist ini ke WA</button>
+      </div>
+      <div class="stack">
+        <article class="card recipe"><h3>1. Marinasi madu bawang</h3>
+          <p><b>Buat ayam dan sosis.</b> Takaran dasar 500 gram ayam, di bawah ini sudah menyesuaikan jumlah orang.</p>
+          <ul class="list">
+            <li><span>Madu</span><b data-scale="0.75" data-unit="sdm">1,5 sdm</b></li>
+            <li><span>Kecap manis</span><b data-scale="0.5" data-unit="sdm">1 sdm</b></li>
+            <li><span>Saus tiram</span><b data-scale="0.25" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Minyak goreng</span><b data-scale="0.25" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Bawang putih halus</span><b data-scale="0.75" data-unit="siung">1,5 siung</b></li>
+            <li><span>Air jeruk nipis</span><b data-scale="0.25" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Lada, garam, ketumbar bubuk</span><b>masing-masing sejumput</b></li>
+          </ul>
+          <ol class="steps-list">
+            <li>Campur semua bumbu, lumuri ayam sampai rata. Sisihkan sedikit bumbu bersih sebelum kena ayam mentah buat olesan.</li>
+            <li>Marinasi di kulkas minimal 30 menit, lebih meresap 2 sampai 4 jam.</li>
+            <li>Bakar di api sedang sambil dioles bumbu sisihan. Madu cepat gosong, jadi jangan ditinggal dan jangan api terlalu besar.</li>
+            <li>Ayam matang aman di suhu dalam 74 derajat Celcius, daging tidak merah muda dan sari bening.</li>
+          </ol>
+          <p class="source">Sumber takaran: <a href="https://www.fimela.com/food/read/8279583/resep-dada-ayam-bakar-madu" target="_blank" rel="noopener">Fimela, Dada Ayam Bakar Madu</a>, disesuaikan porsinya.</p></article>
+        <article class="card recipe"><h3>2. Marinasi bulgogi Korea</h3>
+          <p><b>Buat daging sapi slice tipis.</b> Takaran dasar 900 gram daging, di bawah ini sudah menyesuaikan jumlah orang.</p>
+          <ul class="list">
+            <li><span>Kecap asin</span><b data-scale="1" data-unit="sdm">2 sdm</b></li>
+            <li><span>Gula pasir atau gula cokelat</span><b data-scale="0.67" data-unit="sdm">1,5 sdm</b></li>
+            <li><span>Air</span><b data-scale="0.5" data-unit="sdm">1 sdm</b></li>
+            <li><span>Bawang putih cincang</span><b data-scale="0.33" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Minyak wijen</span><b data-scale="0.33" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Wijen sangrai</span><b data-scale="0.33" data-unit="sdt">0,5 sdt</b></li>
+            <li><span>Pir Asia parut, bisa ganti apel manis</span><b data-scale="0.08" data-unit="buah">seperempat buah</b></li>
+            <li><span>Daun bawang iris dan lada hitam</span><b>secukupnya</b></li>
+          </ul>
+          <ol class="steps-list">
+            <li>Campur semua bahan marinasi. Mirin di resep asli bisa diganti air plus sedikit gula.</li>
+            <li>Rendam daging slice 30 menit sampai semalam di kulkas. Pir membantu empuk dan manis alami.</li>
+            <li>Bakar batch kecil di grill pan panas, 1 sampai 2 menit per sisi. Batch besar bikin daging berair dan seperti direbus.</li>
+            <li>Sajikan dengan selada, nasi, kimchi, dan saus ssamjang kalau ada.</li>
+          </ol>
+          <p class="source">Sumber takaran: <a href="https://www.koreanbapsang.com/wprm_print/bulgogi-korean-bbq-beef" target="_blank" rel="noopener">Korean Bapsang, Bulgogi</a>, disesuaikan porsinya.</p></article>
+        <article class="card recipe"><h3>3. Saus lada hitam</h3>
+          <p><b>Buat daging sapi slice atau steak potong.</b> Takaran dasar 500 gram daging.</p>
+          <ul class="list">
+            <li><span>Saus tiram</span><b data-scale="0.75" data-unit="sdm">1,5 sdm</b></li>
+            <li><span>Kecap asin</span><b data-scale="0.5" data-unit="sdm">1 sdm</b></li>
+            <li><span>Lada hitam tumbuk kasar</span><b data-scale="0.5" data-unit="sdt">1 sdt</b></li>
+            <li><span>Gula pasir</span><b data-scale="0.5" data-unit="sdt">1 sdt</b></li>
+            <li><span>Cuka putih atau air jeruk nipis</span><b data-scale="0.5" data-unit="sdt">1 sdt</b></li>
+            <li><span>Maizena buat marinasi daging</span><b data-scale="0.75" data-unit="sdt">1,5 sdt</b></li>
+          </ul>
+          <ol class="steps-list">
+            <li>Marinasi daging dengan sedikit kecap asin dan maizena 20 sampai 30 menit, ini bikin permukaan daging lembut dan saus menempel.</li>
+            <li>Campur saus tiram, kecap asin, lada hitam, gula, dan cuka di mangkuk bersih.</li>
+            <li>Bakar daging sampai kecokelatan, tuang saus di akhir, masak sebentar sampai mengkilap. Lada kasar jangan dibakar lama, aromanya hilang dan pahit.</li>
+          </ol>
+          <p class="source">Sumber takaran: <a href="https://www.marionskitchen.com/chinese-black-pepper-beef/" target="_blank" rel="noopener">Marion's Kitchen, Chinese Black Pepper Beef</a>, disesuaikan porsinya.</p></article>
+        <article class="card recipe"><h3>4. Sate ayam bumbu kacang</h3>
+          <p><b>Gaya Madura.</b> Takaran dasar 500 gram ayam fillet, sekitar 25 tusuk.</p>
+          <ul class="list">
+            <li><span>Kecap manis buat marinasi</span><b data-scale="0.5" data-unit="sdm">1 sdm</b></li>
+            <li><span>Bawang putih halus</span><b data-scale="0.75" data-unit="siung">1,5 siung</b></li>
+            <li><span>Minyak goreng</span><b data-scale="0.25" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Garam dan lada</span><b>sejumput</b></li>
+            <li><span>Kacang tanah goreng buat saus</span><b data-scale="62" data-unit="gram">124 gram</b></li>
+            <li><span>Gula merah sisir</span><b data-scale="12" data-unit="gram">24 gram</b></li>
+            <li><span>Kecap manis buat saus dan olesan</span><b data-scale="1.25" data-unit="sdm">2,5 sdm</b></li>
+          </ul>
+          <ol class="steps-list">
+            <li>Rendam tusuk sate di air 15 menit biar tidak mudah terbakar. Potong ayam dadu 1,5 sampai 2 cm, selipkan sedikit kulit atau lemak di tengah kalau suka.</li>
+            <li>Marinasi ayam dengan kecap, bawang putih, minyak, garam, lada, dan perasan jeruk nipis 30 sampai 60 menit di kulkas.</li>
+            <li>Haluskan kacang dengan bawang merah, bawang putih, kemiri sangrai, dan cabai. Tumis, tambah air hangat, gula merah, garam, dan kecap, masak api kecil sampai kental dan minyak kacang naik.</li>
+            <li>Sisihkan sebagian saus, campur kecap dan margarin cair buat olesan. Bakar sate sambil dioles, bolak-balik sampai matang dan pinggirnya sedikit karamel.</li>
+          </ol>
+          <p class="source">Sumber takaran: <a href="https://www.citarasakita.com/id/blog/rahasia-sate-ayam-madura-otentik-resep-bumbu-kacang-kental-keluar-minyak-khas-pedagang" target="_blank" rel="noopener">Citarasa Kita, Sate Ayam Madura</a>, disesuaikan porsinya.</p></article>
+        <article class="card recipe"><h3>5. Seafood bakar Jimbaran</h3>
+          <p><b>Buat udang, cumi, atau ikan.</b> Takaran dasar 400 gram udang buat 2 orang.</p>
+          <ul class="list">
+            <li><span>Bawang merah</span><b data-scale="5" data-unit="butir">10 butir</b></li>
+            <li><span>Bawang putih</span><b data-scale="1.5" data-unit="siung">3 siung</b></li>
+            <li><span>Cabai merah besar</span><b data-scale="2" data-unit="buah">4 buah</b></li>
+            <li><span>Jahe dan kunyit</span><b>masing-masing 1 ruas kecil</b></li>
+            <li><span>Gula jawa</span><b data-scale="5" data-unit="gram">10 gram</b></li>
+            <li><span>Saus tiram, saus sambal, saus tomat</span><b data-scale="0.5" data-unit="sdm">masing-masing 1 sdm</b></li>
+            <li><span>Kecap manis</span><b data-scale="0.25" data-unit="sdm">0,5 sdm</b></li>
+            <li><span>Margarin buat olesan</span><b data-scale="1" data-unit="sdm">2 sdm</b></li>
+          </ul>
+          <ol class="steps-list">
+            <li>Bersihkan seafood, lumuri jeruk nipis dan garam 10 menit buat hilang amis, bilas, keringkan.</li>
+            <li>Haluskan bumbu, tumis dengan daun salam sampai matang dan tidak langu. Masukkan saus-sausan, kecap, gula, garam, masak sampai kental.</li>
+            <li>Oles bumbu ke seafood, diamkan 20 sampai 30 menit. Sisakan bumbu bersih buat olesan saat membakar.</li>
+            <li>Bakar sambil dioles margarin dan bumbu. Udang cukup sampai merah dan melengkung, kelamaan jadi alot.</li>
+          </ol>
+          <p class="source">Sumber takaran: <a href="https://cookpad.com/id/resep/24631689" target="_blank" rel="noopener">Cookpad, Udang Bakar Jimbaran</a> dan <a href="https://kecapsedaap.com/recipes/resep-udang-bakar-saus-jimbaran-pedas-manis-yang-glossy" target="_blank" rel="noopener">Kecap Sedaap</a>, disesuaikan porsinya.</p></article>
+        <article class="card"><h3>Patokan matang yang aman</h3>
+          <p>Ayam dan unggas 74 derajat Celcius. Daging sapi steak atau potongan utuh minimal 63 derajat Celcius lalu istirahatkan 3 menit. Daging giling 71 derajat Celcius. Ikan dan seafood 63 derajat Celcius, daging ikan tidak tembus pandang dan mudah terpisah. Makanan matang jangan dibiarkan di suhu ruang lebih dari 2 jam.</p>
+          <p class="source">Sumber: <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/grilling-and-food-safety" target="_blank" rel="noopener">USDA FSIS, Grilling and Food Safety</a>.</p></article>
+        <article class="card check"><h3>Checklist sebelum mulai</h3>
+          <label><input type="checkbox"> Bahan sudah keluar dari kulkas 15 menit</label>
+          <label><input type="checkbox"> Saus oles dan saus cocol siap</label>
+          <label><input type="checkbox"> Piring, capitan, dan tisu di dekat grill</label>
+          <label><input type="checkbox"> Area terbuka atau ventilasi bagus</label>
+          <label><input type="checkbox"> Kantong sampah siap, biar bersih-bersih gampang</label>
+        </article>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Alatnya belum punya? Sewa saja.</h2>
+      <p id="cta-copy">Paket Basic Rp35.000 per hari buat grill-an simpel, Grill Mate Rp45.000 per hari set makan 2 orang tinggal bawa bahan. Booking lewat WhatsApp, admin online hampir 24 jam kecuali lagi tidur.</p>
+      <div class="row">
+        <a class="btn" id="cta-wa" href="https://wa.me/6285117331650?text=Halo%2C%20saya%20mau%20sewa%20alat%20grill." target="_blank" rel="noopener">Booking via WhatsApp</a>
+        <a class="btn btn-light" href="/#paket">Lihat Paket dan Harga</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>My Grill Surabaya</b>. Sewa alat grill di Surabaya, base Tanah Kali Kedinding, Kenjeran. <a href="/">Kembali ke halaman utama</a> atau <a href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Instagram @mygrillsurabaya</a>.</p>
+  </div>
+</footer>
+
+<a class="float-wa" id="float-wa" href="https://wa.me/6285117331650?text=Halo%2C%20saya%20mau%20sewa%20alat%20grill." target="_blank" rel="noopener">Booking via WhatsApp</a>
+
+<script>
+(function(){
+  var WA="6285117331650";
+  var people=2, style="santai";
+  try{
+    var saved=parseInt(localStorage.getItem("mg-people")||"",10);
+    if([2,4,6,8].indexOf(saved)>=0)people=saved;
+  }catch(e){}
+  var fmtRp=function(n){return "Rp"+n.toLocaleString("id-ID");};
+  var kg=function(v){return (Math.round(v*10)/10).toString().replace(".",",")+" kg";};
+  function rows(n){
+    if(style==="korea")return [
+      ["Daging sapi slice",kg(n*0.18)],
+      ["Ayam fillet",kg(n*0.12)],
+      ["Selada dan daun perilla",kg(n*0.08)],
+      ["Kimchi",kg(n*0.08)],
+      ["Bawang putih dan cabai hijau",(n*4)+" siung dan buah"],
+      ["Saus ssamjang dan minyak wijen",Math.ceil(n/2)+" set kecil"],
+      ["Nasi",n+" porsi"],
+      ["Minuman dingin",(n+2)+" gelas atau botol"]];
+    if(style==="sate")return [
+      ["Daging ayam atau kambing buat sate",kg(n*0.22)],
+      ["Tusuk sate",(n*12)+" tusuk"],
+      ["Bumbu kacang",kg(n*0.08)],
+      ["Kecap manis",Math.ceil(n/2)+" botol kecil"],
+      ["Lontong atau nasi",n+" porsi"],
+      ["Bawang merah, cabai, jeruk limau","secukupnya"],
+      ["Minuman dingin",(n+2)+" gelas atau botol"]];
+    return [
+      ["Daging atau ayam",kg(n*0.2)],
+      ["Sosis atau bakso bakar",(n*2)+" pcs"],
+      ["Jagung manis",Math.ceil(n/2)+" buah"],
+      ["Sayur pendamping (selada, timun, tomat)",kg(n*0.1)],
+      ["Saus oles dan saus cocol",Math.ceil(n/2)+" botol kecil"],
+      ["Nasi atau roti",n+" porsi"],
+      ["Minuman dingin",(n+2)+" gelas atau botol"]];
+  }
+  function budget(n){
+    var per=style==="korea"?[45000,75000]:style==="sate"?[30000,50000]:[35000,60000];
+    return [n*per[0],n*per[1]];
+  }
+  var list=document.getElementById("kit-list");
+  var budgetEl=document.getElementById("kit-budget");
+  var ctaCopy=document.getElementById("cta-copy");
+  function render(){
+    list.innerHTML=rows(people).map(function(r){
+      return "<li><span>"+r[0]+"</span><b>"+r[1]+"</b></li>";}).join("");
+    var b=budget(people);
+    budgetEl.textContent="Estimasi belanja bahan: "+fmtRp(b[0])+" sampai "+fmtRp(b[1])+" buat "+people+" orang.";
+    document.querySelectorAll("[data-people]").forEach(function(btn){
+      btn.setAttribute("aria-pressed",String(parseInt(btn.dataset.people,10)===people));});
+    document.querySelectorAll("[data-style]").forEach(function(btn){
+      btn.setAttribute("aria-pressed",String(btn.dataset.style===style));});
+    document.querySelectorAll("[data-scale]").forEach(function(el){
+      var v=parseFloat(el.dataset.scale)*people;
+      var text=el.dataset.unit==="gram"?String(Math.round(v))
+        :v<0.3?"seperempat":(Math.round(v*2)/2).toString().replace(".",",");
+      el.textContent=text+" "+el.dataset.unit;});
+    var pkg=people<=2?"Grill Mate Rp45.000 per hari, set makan 2 orang tinggal bawa bahan."
+      :"Paket Basic Rp35.000 atau Grill Mate Rp45.000 per hari, tambah alat satuan kalau rombonganmu "+people+" orang.";
+    ctaCopy.textContent="Rencana grill-an buat "+people+" orang. Rekomendasi alat: "+pkg+" Booking lewat WhatsApp, admin online hampir 24 jam kecuali lagi tidur.";
+    var waText="Halo, saya mau sewa alat grill buat rencana grill-an "+people+" orang. Rekomendasi paketnya apa dan ready tanggal berapa?";
+    var href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText);
+    document.getElementById("cta-wa").href=href;
+    document.getElementById("float-wa").href=href;
+    try{localStorage.setItem("mg-people",String(people));}catch(e){}
+  }
+  document.querySelectorAll("[data-people]").forEach(function(btn){
+    btn.addEventListener("click",function(){people=parseInt(btn.dataset.people,10);render();});});
+  document.querySelectorAll("[data-style]").forEach(function(btn){
+    btn.addEventListener("click",function(){style=btn.dataset.style;render();});});
+  document.getElementById("kit-send").addEventListener("click",function(){
+    var b=budget(people);
+    var styleName=style==="korea"?"Korean BBQ":style==="sate"?"Sate dan bakar":"BBQ santai";
+    var lines=rows(people).map(function(r){return "- "+r[0]+": "+r[1];}).join("\n");
+    var text="Checklist grill-an "+styleName+" buat "+people+" orang:\n"+lines+
+      "\nEstimasi belanja bahan: "+fmtRp(b[0])+" sampai "+fmtRp(b[1])+
+      ".\nAlatnya sewa di My Grill Surabaya, booking via WhatsApp 0851-1733-1650.";
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  render();
+})();
+</script>
+</body>
+</html>
