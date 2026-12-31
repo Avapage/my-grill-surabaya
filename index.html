@@ -1385,7 +1385,7 @@ header{border-bottom:none!important;box-shadow:none!important}
 }
 
 /* EFFORTLESS BOOKING owner spec 2026-12-31: date picker, satuan
-   configurator, Grill-an Kit, signature motion, motion toggle.
+   configurator, Grill-an Kit, signature motion.
    Reuses existing easing, checkpop, fadeUp, aria-pressed patterns. */
 section:not(#satuan){content-visibility:auto;contain-intrinsic-size:auto 640px}
 .hero h1 .w{display:inline-block;animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;
@@ -1705,6 +1705,7 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
       <a href="#paket">Paket</a>
       <a href="#satuan">Satuan</a>
       <a href="#cara-sewa">Cara Sewa</a>
+      <a href="#grill-kit">Grill-an Kit</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking</a>
@@ -1758,7 +1759,7 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
             </div>
           </div>
           <label class="calc-date"><span>Tanggal sewa</span><input type="date" id="calc-date" aria-label="Tanggal mulai sewa"></label>
-          <p class="calc-chip" id="calc-chip" hidden></p>
+          <p class="calc-chip" id="calc-chip" hidden aria-live="polite"></p>
           <p class="calc-date-note" id="calc-date-note" role="status"></p>
           <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
           <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per hari. Tambah hari Rp15.000.</p>
@@ -2024,6 +2025,7 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
           <a href="#paket">Paket dan Harga</a>
           <a href="#satuan">Sewa Satuan</a>
           <a href="#cara-sewa">Cara Sewa</a>
+          <a href="#grill-kit">Grill-an Kit</a>
           <a href="#faq">FAQ</a>
         </nav>
       </div>
@@ -2121,10 +2123,13 @@ onScroll();
     bookEl.textContent="Booking "+p.name;
     bookEl.setAttribute("data-paket",p.name);
     window.__mgCalc={pkg:p.name,days:days,total:total};
-    const dateStr=window.__mgDateLabel||"";
-    const waText=(pkg,dayCount,amount)=>dateStr
-      ?"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari ("+dateStr+"). Estimasi total "+fmt(amount)+". Ready tanggal segitu?"
-      :"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
+    const waText=(pkg,dayCount,amount)=>{
+      const label=(window.__mgDateVal&&window.__mgLabelRange)
+        ?window.__mgLabelRange(window.__mgDateVal,dayCount):"";
+      return label
+        ?"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari ("+label+"). Estimasi total "+fmt(amount)+". Ready tanggal segitu?"
+        :"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
+    };
     if(WA_NUMBER){
       bookEl.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText(p,days,total));
       document.querySelectorAll('.cards [data-paket]').forEach(a=>{
@@ -2205,6 +2210,7 @@ onScroll();
   }
   const heroPhoto=document.querySelector(".hero-card .photo");
   const PHOTOS={basic:"assets/sewa-alat-grill-surabaya-paket-basic.webp",mate:"assets/sewa-alat-grill-surabaya-grill-mate.webp"};
+  if(!document.startViewTransition)
   document.querySelectorAll("[data-calc-pkg]").forEach(b=>b.addEventListener("click",()=>{
     if(!heroPhoto)return;const src=PHOTOS[b.dataset.calcPkg];
     if(heroPhoto.getAttribute("src")===src)return;
@@ -2445,7 +2451,7 @@ onScroll();
 })();
 
 // EFFORTLESS BOOKING JS: date picker, satuan configurator, Grill-an Kit,
-// signature motion, motion toggle. Reuses existing patterns only.
+// signature motion. No motion toggle button, owner order 2026-12-31.
 (function(){
   const fmtRp=n=>"Rp"+n.toLocaleString("id-ID");
   const MONTHS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -2464,9 +2470,12 @@ onScroll();
   const dateInput=document.getElementById("calc-date");
   const chip=document.getElementById("calc-chip");
   const dateNote=document.getElementById("calc-date-note");
+  window.__mgLabelRange=labelRange;
   function refreshDate(){
     if(!dateInput)return;
+    dateInput.min=jakartaToday();
     const val=dateInput.value;
+    window.__mgDateVal=(val&&val>=jakartaToday())?val:"";
     const calc=window.__mgCalc||{days:1,total:45000};
     if(!val){window.__mgDateLabel="";if(chip)chip.hidden=true;if(dateNote)dateNote.textContent="";return;}
     if(val<jakartaToday()){
@@ -2491,9 +2500,17 @@ onScroll();
       refreshDate();renderSatuan();
     });
     document.querySelectorAll("[data-days],[data-calc-pkg]").forEach(b=>
-      b.addEventListener("click",()=>setTimeout(()=>{refreshDate();renderSatuan();},0)));
+      b.addEventListener("click",()=>setTimeout(()=>{
+        refreshDate();
+        if(window.__mgRenderCalc)window.__mgRenderCalc(false);
+        refreshDate();renderSatuan();
+      },0)));
     document.querySelectorAll(".price-row").forEach(r=>
-      r.addEventListener("click",()=>setTimeout(()=>{refreshDate();renderSatuan();},0)));
+      r.addEventListener("click",()=>setTimeout(()=>{
+        refreshDate();
+        if(window.__mgRenderCalc)window.__mgRenderCalc(false);
+        refreshDate();renderSatuan();
+      },0)));
   }
   // 2) Satuan configurator
   const satState={};
@@ -2543,7 +2560,8 @@ onScroll();
     const key=row.dataset.satRow;
     const toggle=row.querySelector("[data-satuan-item]");
     if(toggle)toggle.addEventListener("click",()=>{
-      satState[key]=(satState[key]||0)>0?0:1;renderSatuan();
+      if((satState[key]||0)===0)satState[key]=1;
+      renderSatuan();
     });
     row.querySelectorAll("[data-sat-qty]").forEach(btn=>
       btn.addEventListener("click",()=>{
