@@ -1296,6 +1296,34 @@ header{border-bottom:none!important;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){
   .css-glow i,.css-glow::before,.css-glow::after{animation:none!important}
 }
+
+/* AURORA-MOBILE owner 2026-12-31: di HP animasinya tidak terasa.
+   Phone gets stronger colour, shorter cycles and bigger travel so the
+   movement reads within two or three seconds, still smooth. */
+@media(max-width:700px){
+  .css-glow i{opacity:.8;filter:blur(22px) saturate(1.35)}
+  .css-glow i:nth-child(1){
+    background:radial-gradient(circle,rgba(242,165,65,.72),rgba(224,106,31,.30) 45%,transparent 70%);
+    animation:auroraMobile1 9s ease-in-out infinite alternate}
+  .css-glow i:nth-child(2){
+    background:radial-gradient(circle,rgba(224,106,31,.62),rgba(178,56,21,.24) 48%,transparent 72%);
+    animation:auroraMobile2 11s ease-in-out infinite alternate}
+  .css-glow i:nth-child(3){
+    background:radial-gradient(circle,rgba(140,190,120,.50),rgba(46,94,58,.20) 50%,transparent 72%);
+    animation:auroraMobile3 8s ease-in-out infinite alternate}
+  .css-glow::before,.css-glow::after{opacity:.48;filter:blur(28px)}
+  .css-glow::before{animation:auroraRibbon1 13s ease-in-out infinite alternate}
+  .css-glow::after{animation:auroraRibbon2 15s ease-in-out infinite alternate}
+}
+@keyframes auroraMobile1{
+  0%{transform:translate3d(-6vw,-4vh,0) scale(1)}
+  100%{transform:translate3d(22vw,14vh,0) scale(1.28)}}
+@keyframes auroraMobile2{
+  0%{transform:translate3d(6vw,6vh,0) scale(1.18)}
+  100%{transform:translate3d(-20vw,-14vh,0) scale(.92)}}
+@keyframes auroraMobile3{
+  0%{transform:translate3d(10vw,10vh,0) scale(.9)}
+  100%{transform:translate3d(-16vw,-6vh,0) scale(1.32)}}
 </style>
 <script type="application/ld+json">
 {
