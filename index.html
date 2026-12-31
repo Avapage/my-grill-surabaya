@@ -25,6 +25,7 @@
 <meta name="twitter:title" content="Sewa Alat Grill Surabaya Mulai Rp2.000 | My Grill Surabaya">
 <meta name="twitter:description" content="Paket Basic Rp35.000, Grill Mate Rp45.000, satuan mulai Rp2.000. Booking via WhatsApp.">
 <meta name="twitter:image" content="https://my-grill-surabaya.netlify.app/assets/sewa-alat-grill-surabaya-grill-mate.jpg">
+<link rel="preload" as="image" href="assets/sewa-alat-grill-surabaya-grill-mate.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -1382,6 +1383,99 @@ header{border-bottom:none!important;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){
   .hero{animation:none!important}
 }
+
+/* EFFORTLESS BOOKING owner spec 2026-12-31: date picker, satuan
+   configurator, Grill-an Kit, signature motion, motion toggle.
+   Reuses existing easing, checkpop, fadeUp, aria-pressed patterns. */
+section:not(#satuan){content-visibility:auto;contain-intrinsic-size:auto 640px}
+.hero h1 .w{display:inline-block;animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--i)*40ms)}
+.calc-date{display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+  margin-top:.8rem;font-weight:700;font-size:.92rem;color:var(--olive-950)}
+.calc-date input{font:inherit;font-weight:700;min-height:48px;padding:.55rem .7rem;
+  border:1.5px solid rgba(23,56,36,.35);border-radius:8px;background:#fff;color:var(--olive-950)}
+.calc-chip{margin:.65rem 0 0;display:inline-block;background:var(--olive-950);color:#fff;
+  font-weight:800;font-size:.9rem;padding:.45rem .8rem;border-radius:999px;
+  animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both}
+.calc-date-note{margin:.45rem 0 0;font-size:.86rem;color:#8a3b12;font-weight:600}
+.calc-date-note:empty{display:none}
+.satuan-config{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:1rem}
+.sat-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  background:#fffdf4;border:1.5px solid rgba(23,56,36,.28);border-radius:12px;padding:.45rem .55rem}
+.sat-row.picked{border-color:var(--flame-mid);box-shadow:0 8px 20px rgba(23,56,36,.12)}
+.sat-toggle{display:flex;align-items:center;gap:.5rem;background:none;border:none;font:inherit;
+  font-weight:800;color:var(--olive-950);cursor:pointer;padding:.45rem .2rem;text-align:left;min-height:44px}
+.sat-check{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid rgba(23,56,36,.35);
+  display:grid;place-items:center;color:transparent;font-size:.8rem}
+.sat-row.picked .sat-check{background:var(--flame-mid);border-color:var(--flame-mid);color:#fff;
+  animation:checkpop .4s cubic-bezier(.22,1,.36,1) both}
+.sat-stepper{gap:.3rem}
+.sat-stepper button{width:38px;height:38px}
+.sat-stepper b{min-width:1.4rem}
+.sat-summary{position:sticky;top:110px;display:flex;flex-direction:column;gap:.45rem;
+  background:var(--olive-950);color:#fff;border-radius:16px;padding:1.1rem;min-width:230px}
+.sat-summary b{font-size:1.05rem}
+.sat-summary span{color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.45}
+.sat-summary .btn{margin-top:.4rem;text-align:center}
+.kit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:1.1rem;align-items:start}
+.kit-card{background:#fffdf4;border:1.5px solid rgba(23,56,36,.28);border-radius:16px;padding:1.25rem}
+.kit-card h3{margin:0 0 .6rem}
+.kit-card p{color:var(--muted);line-height:1.55;margin:0}
+.kit-people{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.kit-people button,.gallery-filters button{font:inherit;font-weight:800;min-height:44px;
+  padding:.5rem .9rem;border-radius:999px;border:1.5px solid rgba(23,56,36,.35);
+  background:#fff;color:var(--olive-950);cursor:pointer;
+  transition:background .16s cubic-bezier(.22,1,.36,1),color .16s,transform .12s cubic-bezier(.22,1,.36,1)}
+.kit-people button[aria-pressed="true"],.gallery-filters button[aria-pressed="true"]{
+  background:var(--olive-950);color:#fff;border-color:var(--olive-950)}
+.kit-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.kit-list li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed rgba(23,56,36,.22);
+  padding-bottom:.4rem;font-weight:600}
+.kit-list li b{color:var(--flame-deep)}
+.kit-budget{margin-top:1rem!important;font-weight:800;color:var(--olive-950)!important;font-size:1.02rem}
+.kit-note{font-size:.86rem;margin:.45rem 0 1rem!important}
+.kit-marinades{display:grid;gap:1.1rem}
+.kit-check label{display:flex;gap:.6rem;align-items:flex-start;padding:.42rem 0;font-weight:600;cursor:pointer}
+.kit-check input{width:20px;height:20px;accent-color:var(--flame-mid);flex:none;margin-top:.1rem}
+.kit-check label:has(input:checked){color:var(--muted);text-decoration:line-through}
+.steps{position:relative}
+.steps-progress{position:absolute;top:-4px;left:0;right:0;height:4px;border-radius:99px;
+  background:rgba(23,56,36,.16);overflow:hidden}
+.steps-progress i{display:block;height:100%;width:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--flame-light,#f2a541),var(--flame-mid));
+  transform:scaleX(0);transform-origin:left}
+.step.story-active .num{color:var(--flame-mid);text-shadow:0 0 22px rgba(242,165,65,.75)}
+.gallery-filters{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1rem}
+.gallery-tile[hidden]{display:none}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(8,26,15,.93);
+  display:grid;place-items:center;padding:1.2rem}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;max-width:min(920px,92vw);text-align:center;
+  animation:fadeUp .35s cubic-bezier(.22,1,.36,1) both}
+.lightbox img{max-width:100%;max-height:76vh;border-radius:14px}
+.lightbox figcaption{color:#fff;font-weight:700;margin-top:.8rem}
+.lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;border:none;
+  background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer}
+.lb-close{top:16px;right:16px}.lb-prev{left:14px;top:50%}.lb-next{right:14px;top:50%}
+#motion-toggle{font:inherit;font-weight:700;background:rgba(255,255,255,.1);color:#fff;
+  border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.45rem .85rem;cursor:pointer;min-height:40px}
+#motion-toggle[aria-pressed="true"]{background:#fff;color:var(--olive-950)}
+body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{
+  animation:none!important;transition:none!important}
+body.reduce-motion .ember,body.reduce-motion .glow-canvas{display:none!important}
+body.reduce-motion .reveal{opacity:1!important;transform:none!important}
+@media(max-width:700px){
+  .satuan-config{grid-template-columns:1fr}
+  .kit-grid{grid-template-columns:1fr}
+  .sat-summary{position:static;width:100%}
+  .calc-date{align-items:stretch;flex-direction:column;gap:.35rem}
+  .calc-date input{width:100%}
+  .steps-progress{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .w{animation:none}
+  .marquee-track{animation:none!important}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1571,7 +1665,7 @@ header{border-bottom:none!important;box-shadow:none!important}
       <img class="hero-seal" src="assets/logo.webp" alt="" aria-hidden="true" width="116" height="116">
       <div>
         <span class="eyebrow"><svg class="flame-mark" viewBox="0 0 24 30" aria-hidden="true"><path fill="#e06a1f" d="M12 1c1 5-4 7-4 12a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5 3 1.6 5 4.6 5 8.2A8 8 0 0 1 4 16.5C4 9 10 6 12 1z"/><path fill="#f2a541" d="M12 13c.6 2.6-2.2 3.6-2.2 6a2.4 2.4 0 0 0 4.8 0c0-2.2-1.8-3.2-2.6-6z"/></svg>Sewa alat grill di Surabaya, mulai Rp2.000</span>
-        <h1><span class="line"><span>Sewa alat grill Surabaya.</span></span><span class="line"><span><span class="hl">Grill-an seru,</span> tanpa ribet.</span></span></h1>
+        <h1 aria-label="Sewa alat grill Surabaya. Grill-an seru, tanpa ribet."><span class="w" style="--i:0">Sewa</span> <span class="w" style="--i:1">alat</span> <span class="w" style="--i:2">grill</span> <span class="w" style="--i:3">Surabaya.</span><br><span class="w hl" style="--i:4">Grill-an</span> <span class="w hl" style="--i:5">seru,</span> <span class="w" style="--i:6">tanpa</span> <span class="w" style="--i:7">ribet.</span></h1>
         <p class="lead">Buat BBQ-an di rumah, kos, apartemen, atau piknik bareng teman. Pilih paket lengkap atau sewa satuan sesuai kebutuhan, lalu booking lewat WhatsApp. Gunakan kompor di area terbuka atau berventilasi baik.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener" data-channel-label>Booking via Instagram</a>
@@ -1611,6 +1705,9 @@ header{border-bottom:none!important;box-shadow:none!important}
               <button type="button" data-days="1" aria-label="Tambah hari">+</button>
             </div>
           </div>
+          <label class="calc-date"><span>Tanggal sewa</span><input type="date" id="calc-date" aria-label="Tanggal mulai sewa"></label>
+          <p class="calc-chip" id="calc-chip" hidden></p>
+          <p class="calc-date-note" id="calc-date-note" role="status"></p>
           <div class="calc-total"><span>Estimasi total</span><b id="calc-total">Rp45.000</b></div>
           <p class="calc-note" id="calc-note">Grill Mate Rp45.000 per hari. Tambah hari Rp15.000.</p>
           <a class="btn btn-primary" id="calc-book" data-booking data-paket="Grill Mate" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking Grill Mate</a>
@@ -1676,20 +1773,20 @@ header{border-bottom:none!important;box-shadow:none!important}
         <div style="flex:1 1 520px">
           <h2 style="margin:0 0 6px">Butuh satuan aja? Bisa banget.</h2>
           <p style="margin:0">Pilih alatnya di bawah ini. Sewa satuan mulai Rp2.000, harga tiap alat dikonfirmasi admin sebelum booking final.</p>
-          <div class="satuan-items" role="group" aria-label="Pilih alat satuan">
-            <button type="button" data-satuan-item="kompor portable" aria-pressed="false">Kompor portable</button>
-            <button type="button" data-satuan-item="grill pan" aria-pressed="false">Grill pan</button>
-            <button type="button" data-satuan-item="Tokai gas" aria-pressed="false">Tokai gas</button>
-            <button type="button" data-satuan-item="capitan" aria-pressed="false">Capitan</button>
-            <button type="button" data-satuan-item="piring" aria-pressed="false">Piring</button>
-            <button type="button" data-satuan-item="mangkuk" aria-pressed="false">Mangkuk</button>
-            <button type="button" data-satuan-item="pisau" aria-pressed="false">Pisau</button>
-            <button type="button" data-satuan-item="kuas/spatula" aria-pressed="false">Kuas/spatula</button>
-            <button type="button" data-satuan-item="sumpit bambu" aria-pressed="false">Sumpit bambu</button>
+          <div class="satuan-items satuan-config" role="group" aria-label="Pilih alat satuan dan jumlahnya">
+            <div class="sat-row" data-sat-row="kompor portable"><button type="button" class="sat-toggle" data-satuan-item="kompor portable" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Kompor portable</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Kompor portable">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Kompor portable">+</button></div></div>
+            <div class="sat-row" data-sat-row="grill pan"><button type="button" class="sat-toggle" data-satuan-item="grill pan" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Grill pan</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Grill pan">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Grill pan">+</button></div></div>
+            <div class="sat-row" data-sat-row="Tokai gas"><button type="button" class="sat-toggle" data-satuan-item="Tokai gas" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Tokai gas</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Tokai gas">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Tokai gas">+</button></div></div>
+            <div class="sat-row" data-sat-row="capitan"><button type="button" class="sat-toggle" data-satuan-item="capitan" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Capitan</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Capitan">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Capitan">+</button></div></div>
+            <div class="sat-row" data-sat-row="piring"><button type="button" class="sat-toggle" data-satuan-item="piring" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Piring</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Piring">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Piring">+</button></div></div>
+            <div class="sat-row" data-sat-row="mangkuk"><button type="button" class="sat-toggle" data-satuan-item="mangkuk" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Mangkuk</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Mangkuk">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Mangkuk">+</button></div></div>
+            <div class="sat-row" data-sat-row="pisau"><button type="button" class="sat-toggle" data-satuan-item="pisau" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Pisau</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Pisau">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Pisau">+</button></div></div>
+            <div class="sat-row" data-sat-row="kuas/spatula"><button type="button" class="sat-toggle" data-satuan-item="kuas/spatula" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Kuas/spatula</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Kuas/spatula">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Kuas/spatula">+</button></div></div>
+            <div class="sat-row" data-sat-row="sumpit bambu"><button type="button" class="sat-toggle" data-satuan-item="sumpit bambu" aria-pressed="false"><span class="sat-check" aria-hidden="true">&#10003;</span>Sumpit bambu</button><div class="stepper sat-stepper"><button type="button" data-sat-qty="-1" aria-label="Kurangi Sumpit bambu">-</button><b><span data-sat-count>0</span></b><button type="button" data-sat-qty="1" aria-label="Tambah Sumpit bambu">+</button></div></div>
           </div>
-          <p class="satuan-note">Harga tiap alat langsung kepoin admin di WhatsApp. Klik alatnya, tombol di samping menyiapkan pesan untuk alat itu.</p>
+          <p class="satuan-note">Harga final dikonfirmasi admin sebelum booking, nggak ada biaya kejutan. Pilih alat dan jumlahnya, pesannya kami siapkan item per item.</p>
         </div>
-        <a class="btn btn-primary" id="satuan-book" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Tanya Satuan via WhatsApp</a>
+        <div class="sat-summary"><b id="sat-count">Belum ada alat dipilih</b><span id="sat-list">Klik alat di samping buat mulai.</span><a class="btn btn-primary" id="satuan-book" data-booking data-paket="sewa satuan" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Tanya Satuan via WhatsApp</a></div>
       </div>
     </div>
   </section>
@@ -1700,7 +1797,7 @@ header{border-bottom:none!important;box-shadow:none!important}
         <span class="tag">Cara Sewa</span>
         <h2>Cara sewa alat grill, empat langkah beres</h2>
       </div>
-      <div class="steps">
+      <div class="steps"><div class="steps-progress" aria-hidden="true"><i id="steps-progress-fill"></i></div>
         <div class="step"><div class="num">1</div><h3>Pilih paket atau alat</h3><p>Tentukan paket atau alat satuan, plus tanggal dan lama sewanya.</p></div>
         <div class="step"><div class="num">2</div><h3>Chat admin</h3><p>Klik tombol booking, pesan WhatsApp-nya sudah terisi otomatis. Sebut paket dan tanggal sewa. Admin cek stok di tanggal itu.</p></div>
         <div class="step"><div class="num">3</div><h3>Sepakat dan bayar</h3><p>Konfirmasi harga, pembayaran, dan cara serah terima: diantar, COD, atau ambil sendiri.</p></div>
@@ -1716,19 +1813,61 @@ header{border-bottom:none!important;box-shadow:none!important}
         <h2>Isi paketnya, foto asli</h2>
         <p>Ini foto alat yang benar-benar kamu terima, bukan foto stok. Dokumentasi dan katalog lain ada di Instagram.</p>
       </div>
+      <div class="gallery-filters" role="group" aria-label="Filter galeri">
+        <button type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
+        <button type="button" data-gallery-filter="isi" aria-pressed="false">Isi paket</button>
+        <button type="button" data-gallery-filter="momen" aria-pressed="false">Momen</button>
+      </div>
       <div class="gallery-strip">
-        <a class="gallery-tile" href="#paket">
+        <a class="gallery-tile" href="#paket" data-gallery-kind="isi" data-lightbox>
           <img src="assets/sewa-alat-grill-surabaya-paket-basic.webp" alt="Isi Paket Basic My Grill Surabaya" width="444" height="295" loading="lazy" decoding="async">
           <figcaption>Paket Basic Rp35.000 per hari<span>Kompor portable, grill pan, Tokai gas, capitan, sumpit free.</span></figcaption>
         </a>
-        <a class="gallery-tile" href="#paket">
+        <a class="gallery-tile" href="#paket" data-gallery-kind="isi" data-lightbox>
           <img src="assets/sewa-alat-grill-surabaya-grill-mate.webp" alt="Isi Paket Grill Mate My Grill Surabaya" width="444" height="297" loading="lazy" decoding="async">
           <figcaption>Grill Mate Rp45.000 per hari<span>Set makan 2 orang, tinggal bawa bahan.</span></figcaption>
         </a>
-        <a class="gallery-tile gallery-ig" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">
+        <a class="gallery-tile gallery-ig" data-gallery-kind="momen" href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">
           <b>@mygrillsurabaya</b>
           <span>Lihat katalog, dokumentasi, dan aktivitas My Grill di Instagram sebelum booking.</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="grill-kit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Grill-an Kit</span>
+        <h2>Biar grill-an kamu sukses, bukan cuma alatnya nyampe</h2>
+        <p>Hitung porsi, siapkan bahan, pilih marinasi. Checklist-nya bisa dikirim ke WhatsApp buat belanja bareng teman.</p>
+      </div>
+      <div class="kit-grid">
+        <div class="kit-card kit-portion">
+          <h3>Kalkulator porsi</h3>
+          <div class="kit-people" role="group" aria-label="Jumlah orang">
+            <button type="button" data-people="2" aria-pressed="true">2 orang</button>
+            <button type="button" data-people="4" aria-pressed="false">4 orang</button>
+            <button type="button" data-people="6" aria-pressed="false">6 orang</button>
+            <button type="button" data-people="8" aria-pressed="false">8 orang</button>
+          </div>
+          <ul class="kit-list" id="kit-list"></ul>
+          <p class="kit-budget" id="kit-budget"></p>
+          <p class="kit-note">Estimasi kasar buat belanja bahan, harga pasar dan selera tiap orang bisa beda. Lebih baik sisa sedikit daripada kurang di tengah acara.</p>
+          <button type="button" class="btn btn-primary" id="kit-send">Kirim checklist ini ke WA</button>
+        </div>
+        <div class="kit-marinades">
+          <article class="kit-card"><h3>Marinasi madu bawang</h3><p><b>Buat ayam dan sosis.</b> Kecap manis 4 sdm, madu 1 sdm, bawang putih halus 3 siung, lada dan garam secukupnya. Diamkan 30 menit, oles lagi pas dibakar biar mengkilap.</p></article>
+          <article class="kit-card"><h3>Marinasi lada hitam</h3><p><b>Buat daging sapi slice.</b> Saus tiram 3 sdm, kecap asin 1 sdm, lada hitam tumbuk kasar 1 sdt, minyak wijen 1 sdt. Cukup 15 menit, jangan kelamaan biar daging tetap juicy.</p></article>
+          <article class="kit-card"><h3>Marinasi pedas segar</h3><p><b>Buat seafood dan jagung.</b> Cabai rawit halus, bawang putih, perasan jeruk nipis, garam, dan sedikit gula. Oles tipis saja, bakar cepat di api sedang.</p></article>
+          <article class="kit-card kit-check"><h3>Checklist sebelum mulai</h3>
+            <label><input type="checkbox"> Bahan sudah keluar dari kulkas 15 menit</label>
+            <label><input type="checkbox"> Saus oles dan saus cocol siap</label>
+            <label><input type="checkbox"> Piring, capitan, dan tisu di dekat grill</label>
+            <label><input type="checkbox"> Area terbuka atau ventilasi bagus</label>
+            <label><input type="checkbox"> Kantong sampah siap, biar bersih-bersih gampang</label>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -1844,7 +1983,7 @@ header{border-bottom:none!important;box-shadow:none!important}
     </div>
     <div class="foot-bottom">
       <span>&copy; 2026 <b>My Grill Surabaya</b>. Grill, chill, repeat.</span>
-      <span>Booking via WhatsApp, sebut paket dan tanggal sewanya.</span>
+      <span>Booking via WhatsApp, sebut paket dan tanggal sewanya.</span><button type="button" id="motion-toggle" aria-pressed="false">Kurangi animasi</button>
     </div>
   </div>
 </footer>
@@ -1859,6 +1998,12 @@ header{border-bottom:none!important;box-shadow:none!important}
   <a data-booking href="https://www.instagram.com/mygrillsurabaya/" target="_blank" rel="noopener">Booking</a>
 </div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto galeri" hidden>
+  <button type="button" class="lb-close" aria-label="Tutup foto">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Foto sebelumnya">&#8249;</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="Foto berikutnya">&#8250;</button>
+</div>
 <script>
 // Isi nomor WhatsApp admin di sini, format 62xxxxxxxxxxx. Kosong = tombol booking ke Instagram.
 const WA_NUMBER = "6285117331650";
@@ -1923,7 +2068,11 @@ onScroll();
     noteEl.textContent=p.name+" "+fmt(p.base)+" per hari. Tambah hari "+fmt(p.extra)+".";
     bookEl.textContent="Booking "+p.name;
     bookEl.setAttribute("data-paket",p.name);
-    const waText=(pkg,dayCount,amount)=>"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
+    window.__mgCalc={pkg:p.name,days:days,total:total};
+    const dateStr=window.__mgDateLabel||"";
+    const waText=(pkg,dayCount,amount)=>dateStr
+      ?"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari ("+dateStr+"). Estimasi total "+fmt(amount)+". Ready tanggal segitu?"
+      :"Halo, saya mau sewa "+pkg.name+" "+dayCount+" hari. Estimasi total "+fmt(amount)+". Saya mau tanya ketersediaan tanggalnya.";
     if(WA_NUMBER){
       bookEl.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(waText(p,days,total));
       document.querySelectorAll('.cards [data-paket]').forEach(a=>{
@@ -1949,6 +2098,7 @@ onScroll();
   document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{
     days=Math.max(1,Math.min(30,days+parseInt(b.dataset.days,10)));renderCalc(true);}));
   document.querySelectorAll(".price-row").forEach((r,i)=>{if(i<2)r.addEventListener("click",()=>{cur=i===0?"basic":"mate";renderCalc(true);});});
+  window.__mgRenderCalc=renderCalc;
   if(totalEl)renderCalc(false);
 
   const fine=window.matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches;
@@ -2239,19 +2389,238 @@ onScroll();
       setTimeout(()=>{head.classList.remove("flash");void head.offsetWidth;head.classList.add("flash");},650);
     });
   });
-  // 6) Satuan item picker prepares the exact WhatsApp question.
-  const satuanBook=document.getElementById("satuan-book");
-  document.querySelectorAll("[data-satuan-item]").forEach(btn=>{
+  // 6) Satuan configurator lives in the Effortless Booking JS below.
+})();
+
+// EFFORTLESS BOOKING JS: date picker, satuan configurator, Grill-an Kit,
+// signature motion, motion toggle. Reuses existing patterns only.
+(function(){
+  const fmtRp=n=>"Rp"+n.toLocaleString("id-ID");
+  const MONTHS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  function jakartaToday(){
+    const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",
+      year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    return parts; // YYYY-MM-DD in Jakarta
+  }
+  function labelRange(startISO,days){
+    const d=new Date(startISO+"T00:00:00Z");
+    const end=new Date(d.getTime()+(days-1)*86400000);
+    const f=x=>x.getUTCDate()+" "+MONTHS[x.getUTCMonth()];
+    if(days<=1)return f(d);return d.getUTCMonth()===end.getUTCMonth()?d.getUTCDate()+"-"+f(end):f(d)+"-"+f(end);
+  }
+  // 1) Date picker
+  const dateInput=document.getElementById("calc-date");
+  const chip=document.getElementById("calc-chip");
+  const dateNote=document.getElementById("calc-date-note");
+  function refreshDate(){
+    if(!dateInput)return;
+    const val=dateInput.value;
+    const calc=window.__mgCalc||{days:1,total:45000};
+    if(!val){window.__mgDateLabel="";if(chip)chip.hidden=true;if(dateNote)dateNote.textContent="";return;}
+    if(val<jakartaToday()){
+      window.__mgDateLabel="";
+      if(chip)chip.hidden=true;
+      if(dateNote)dateNote.textContent="Tanggalnya udah lewat 🙂 pilih hari ini atau setelahnya ya.";
+      return;
+    }
+    if(dateNote)dateNote.textContent="";
+    window.__mgDateLabel=labelRange(val,calc.days);
+    if(chip){
+      chip.hidden=false;
+      chip.textContent=window.__mgDateLabel+" • "+calc.days+" hari • "+fmtRp(calc.total);
+      chip.style.animation="none";void chip.offsetWidth;chip.style.animation="";
+    }
+  }
+  if(dateInput){
+    dateInput.min=jakartaToday();
+    dateInput.addEventListener("change",()=>{
+      refreshDate();
+      if(window.__mgRenderCalc)window.__mgRenderCalc(false);
+      refreshDate();renderSatuan();
+    });
+    document.querySelectorAll("[data-days],[data-calc-pkg]").forEach(b=>
+      b.addEventListener("click",()=>setTimeout(()=>{refreshDate();renderSatuan();},0)));
+    document.querySelectorAll(".price-row").forEach(r=>
+      r.addEventListener("click",()=>setTimeout(()=>{refreshDate();renderSatuan();},0)));
+  }
+  // 2) Satuan configurator
+  const satState={};
+  const satBook=document.getElementById("satuan-book");
+  const satCount=document.getElementById("sat-count");
+  const satList=document.getElementById("sat-list");
+  function pickedItems(){
+    return Object.keys(satState).filter(k=>satState[k]>0)
+      .map(k=>({name:k.charAt(0).toUpperCase()+k.slice(1),qty:satState[k]}));
+  }
+  function renderSatuan(){
+    const items=pickedItems();
+    const totalQty=items.reduce((a,i)=>a+i.qty,0);
+    document.querySelectorAll("[data-sat-row]").forEach(row=>{
+      const key=row.dataset.satRow,qty=satState[key]||0;
+      row.classList.toggle("picked",qty>0);
+      const t=row.querySelector("[data-satuan-item]");
+      if(t)t.setAttribute("aria-pressed",String(qty>0));
+      const c=row.querySelector("[data-sat-count]");
+      if(c)c.textContent=qty;
+    });
+    if(satCount)satCount.textContent=totalQty?totalQty+" alat dipilih":"Belum ada alat dipilih";
+    if(satList)satList.textContent=items.length
+      ?items.map(i=>i.name+" x"+i.qty).join(", ")
+      :"Klik alat di samping buat mulai.";
+    if(satBook&&WA_NUMBER){
+      if(!items.length){
+        satBook.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent("Halo, saya mau tanya sewa satuan.");
+        satBook.textContent="Tanya Satuan via WhatsApp";
+      }else{
+        const calc=window.__mgCalc||{days:1};
+        const when=window.__mgDateLabel?(" Rencana "+window.__mgDateLabel+", "+calc.days+" hari."):"";
+        const text="Halo, saya mau sewa satuan: "+items.map(i=>i.name+" x"+i.qty).join(", ")+"."+when+" Boleh minta total harganya?";
+        satBook.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(text);
+        satBook.textContent="Kirim Pilihan ke WhatsApp";
+      }
+    }
+  }
+  document.querySelectorAll("[data-sat-row]").forEach(row=>{
+    const key=row.dataset.satRow;
+    const toggle=row.querySelector("[data-satuan-item]");
+    if(toggle)toggle.addEventListener("click",()=>{
+      satState[key]=(satState[key]||0)>0?0:1;renderSatuan();
+    });
+    row.querySelectorAll("[data-sat-qty]").forEach(btn=>
+      btn.addEventListener("click",()=>{
+        const next=Math.max(0,Math.min(20,(satState[key]||0)+parseInt(btn.dataset.satQty,10)));
+        satState[key]=next;renderSatuan();
+      }));
+  });
+  renderSatuan();
+  // 3) Grill-an Kit portion calculator
+  const kitList=document.getElementById("kit-list");
+  const kitBudget=document.getElementById("kit-budget");
+  let people=2;
+  function kitRows(n){
+    const kg=v=>(Math.round(v*10)/10).toString().replace(".",",")+" kg";
+    return [
+      ["Daging atau ayam",kg(n*0.2)],
+      ["Sosis atau bakso bakar",(n*2)+" pcs"],
+      ["Jagung manis",Math.ceil(n/2)+" buah"],
+      ["Sayur pendamping (selada, timun, tomat)",kg(n*0.1)],
+      ["Saus oles dan saus cocol",(Math.ceil(n/2))+" botol kecil"],
+      ["Nasi atau roti",n+" porsi"],
+      ["Minuman dingin",(n+2)+" gelas atau botol"]
+    ];
+  }
+  function renderKit(){
+    if(!kitList)return;
+    kitList.innerHTML=kitRows(people).map(r=>"<li><span>"+r[0]+"</span><b>"+r[1]+"</b></li>").join("");
+    if(kitBudget)kitBudget.textContent="Estimasi belanja bahan: "+fmtRp(people*35000)+" sampai "+fmtRp(people*60000)+" buat "+people+" orang.";
+    document.querySelectorAll("[data-people]").forEach(b=>
+      b.setAttribute("aria-pressed",String(parseInt(b.dataset.people,10)===people)));
+  }
+  document.querySelectorAll("[data-people]").forEach(b=>
+    b.addEventListener("click",()=>{people=parseInt(b.dataset.people,10);renderKit();}));
+  renderKit();
+  const kitSend=document.getElementById("kit-send");
+  if(kitSend)kitSend.addEventListener("click",()=>{
+    const lines=kitRows(people).map(r=>"- "+r[0]+": "+r[1]).join("\n");
+    const text="Checklist grill-an buat "+people+" orang:\n"+lines+"\nEstimasi belanja bahan: "+fmtRp(people*35000)+" sampai "+fmtRp(people*60000)+".\nAlatnya sewa di My Grill Surabaya, booking via WhatsApp 0851-1733-1650.";
+    window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank","noopener");
+  });
+  // 4a) Scroll-story steps progress
+  const stepsEl=document.querySelector(".steps");
+  const fill=document.getElementById("steps-progress-fill");
+  const stepEls=document.querySelectorAll(".step");
+  if(stepsEl&&fill){
+    const onSteps=()=>{
+      const r=stepsEl.getBoundingClientRect();
+      const vh=window.innerHeight;
+      const k=Math.max(0,Math.min(1,(vh*0.82-r.top)/Math.max(1,r.height)));
+      fill.style.transform="scaleX("+k+")";
+      const active=Math.min(stepEls.length-1,Math.floor(k*stepEls.length));
+      stepEls.forEach((s,i)=>s.classList.toggle("story-active",i<=active&&k>0));
+    };
+    window.addEventListener("scroll",onSteps,{passive:true});
+    window.addEventListener("resize",onSteps,{passive:true});
+    onSteps();
+  }
+  // 4b) Gallery filter plus lightbox with keyboard and focus trap
+  const tiles=Array.from(document.querySelectorAll(".gallery-tile"));
+  document.querySelectorAll("[data-gallery-filter]").forEach(btn=>
     btn.addEventListener("click",()=>{
-      const item=btn.dataset.satuanItem;
-      document.querySelectorAll("[data-satuan-item]").forEach(b=>
+      const f=btn.dataset.galleryFilter;
+      document.querySelectorAll("[data-gallery-filter]").forEach(b=>
         b.setAttribute("aria-pressed",String(b===btn)));
-      if(satuanBook&&WA_NUMBER){
-        satuanBook.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(
-          "Halo, saya mau tanya sewa satuan "+item+". Berapa harganya dan tersedia di tanggal berapa?");
-        satuanBook.textContent="Tanya "+item+" via WhatsApp";
+      tiles.forEach(t=>{t.hidden=f!=="all"&&t.dataset.galleryKind!==f;});
+    }));
+  const lb=document.getElementById("lightbox");
+  const lbImg=lb?lb.querySelector("img"):null;
+  const lbCap=lb?lb.querySelector("figcaption"):null;
+  const photoTiles=tiles.filter(t=>t.hasAttribute("data-lightbox"));
+  let lbIndex=0,lastFocus=null;
+  function showLb(i){
+    lbIndex=(i+photoTiles.length)%photoTiles.length;
+    const img=photoTiles[lbIndex].querySelector("img");
+    const cap=photoTiles[lbIndex].querySelector("figcaption");
+    if(lbImg&&img){lbImg.src=img.getAttribute("src");lbImg.alt=img.alt;}
+    if(lbCap)lbCap.textContent=cap?cap.textContent.trim():"";
+  }
+  function openLb(i){
+    if(!lb)return;
+    lastFocus=document.activeElement;
+    lb.hidden=false;showLb(i);
+    const close=lb.querySelector(".lb-close");
+    if(close)close.focus();
+    document.body.style.overflow="hidden";
+  }
+  function closeLb(){
+    if(!lb)return;
+    lb.hidden=true;document.body.style.overflow="";
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  photoTiles.forEach((t,i)=>t.addEventListener("click",e=>{e.preventDefault();openLb(i);}));
+  if(lb){
+    lb.querySelector(".lb-close").addEventListener("click",closeLb);
+    lb.querySelector(".lb-prev").addEventListener("click",()=>showLb(lbIndex-1));
+    lb.querySelector(".lb-next").addEventListener("click",()=>showLb(lbIndex+1));
+    lb.addEventListener("click",e=>{if(e.target===lb)closeLb();});
+    document.addEventListener("keydown",e=>{
+      if(lb.hidden)return;
+      if(e.key==="Escape")closeLb();
+      if(e.key==="ArrowLeft")showLb(lbIndex-1);
+      if(e.key==="ArrowRight")showLb(lbIndex+1);
+      if(e.key==="Tab"){
+        const focusables=Array.from(lb.querySelectorAll("button"));
+        const first=focusables[0],last=focusables[focusables.length-1];
+        if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
       }
     });
+  }
+  // 4c) View Transitions for package photo swap when available
+  const heroPhoto=document.querySelector(".hero-card .photo");
+  if(heroPhoto&&document.startViewTransition){
+    const PHOTOS={basic:"assets/sewa-alat-grill-surabaya-paket-basic.webp",
+                  mate:"assets/sewa-alat-grill-surabaya-grill-mate.webp"};
+    document.querySelectorAll("[data-calc-pkg]").forEach(b=>
+      b.addEventListener("click",()=>{
+        const src=PHOTOS[b.dataset.calcPkg];
+        if(!src||heroPhoto.getAttribute("src")===src)return;
+        document.startViewTransition(()=>{heroPhoto.src=src;});
+      }));
+  }
+  // Guardrail: reduce motion toggle, synced with system preference
+  const toggle=document.getElementById("motion-toggle");
+  const systemReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let stored=null;
+  try{stored=localStorage.getItem("mg-reduce-motion");}catch(e){}
+  function applyMotion(reduced){
+    document.body.classList.toggle("reduce-motion",reduced);
+    if(toggle)toggle.setAttribute("aria-pressed",String(reduced));
+  }
+  applyMotion(stored!==null?stored==="1":systemReduced);
+  if(toggle)toggle.addEventListener("click",()=>{
+    const next=!document.body.classList.contains("reduce-motion");
+    applyMotion(next);
+    try{localStorage.setItem("mg-reduce-motion",next?"1":"0");}catch(e){}
   });
 })();
 </script>
