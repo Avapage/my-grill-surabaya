@@ -1244,6 +1244,58 @@ header{border-bottom:none!important;box-shadow:none!important}
    konteks harga dan paket baru muncul setelah pengunjung klik pilihan paket. */
 .mobile-bar.bar-simple .mb-price{display:none}
 .mobile-bar.bar-simple a{flex:1;margin-left:0;text-align:center}
+
+/* ELEGANT AURORA owner 2026-12-31: bg elegan, efek bergerak smooth.
+   Slow aurora ribbons plus drifting warm glows over deep green, no lines.
+   Long cycles, soft blur, screen blend, text stays readable. */
+.hero{background:
+  radial-gradient(1100px 620px at 85% -20%,rgba(242,165,65,.14),transparent 62%),
+  radial-gradient(900px 640px at -15% 115%,rgba(46,94,58,.55),transparent 62%),
+  linear-gradient(165deg,#122e1c,#0d2415 58%,#081a0f)}
+.css-glow i{mix-blend-mode:screen;filter:blur(34px) saturate(1.15);opacity:.55}
+.css-glow i:nth-child(1){
+  background:radial-gradient(circle,rgba(242,165,65,.50),rgba(224,106,31,.18) 45%,transparent 70%);
+  animation:auroraDrift1 19s ease-in-out infinite alternate}
+.css-glow i:nth-child(2){
+  background:radial-gradient(circle,rgba(178,56,21,.42),rgba(224,106,31,.14) 48%,transparent 72%);
+  animation:auroraDrift2 23s ease-in-out infinite alternate}
+.css-glow i:nth-child(3){
+  background:radial-gradient(circle,rgba(122,168,105,.34),rgba(46,94,58,.12) 50%,transparent 72%);
+  animation:auroraDrift3 17s ease-in-out infinite alternate}
+.css-glow::before,.css-glow::after{content:"";position:absolute;left:-25%;width:150%;
+  height:46%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  filter:blur(46px);opacity:.32;will-change:transform}
+.css-glow::before{top:-18%;
+  background:radial-gradient(ellipse at center,rgba(242,165,65,.55),transparent 68%);
+  animation:auroraRibbon1 26s ease-in-out infinite alternate}
+.css-glow::after{bottom:-22%;
+  background:radial-gradient(ellipse at center,rgba(224,106,31,.40),transparent 68%);
+  animation:auroraRibbon2 31s ease-in-out infinite alternate}
+@keyframes auroraDrift1{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(9vw,6vh,0) scale(1.14)}
+  100%{transform:translate3d(3vw,12vh,0) scale(1.05)}}
+@keyframes auroraDrift2{
+  0%{transform:translate3d(0,0,0) scale(1.06)}
+  50%{transform:translate3d(-8vw,-7vh,0) scale(.96)}
+  100%{transform:translate3d(-3vw,-13vh,0) scale(1.12)}}
+@keyframes auroraDrift3{
+  0%{transform:translate3d(0,0,0) scale(.95)}
+  50%{transform:translate3d(-6vw,8vh,0) scale(1.16)}
+  100%{transform:translate3d(7vw,3vh,0) scale(1.02)}}
+@keyframes auroraRibbon1{
+  0%{transform:translate3d(-4%,0,0) rotate(-7deg)}
+  100%{transform:translate3d(5%,9%,0) rotate(-2deg)}}
+@keyframes auroraRibbon2{
+  0%{transform:translate3d(4%,0,0) rotate(6deg)}
+  100%{transform:translate3d(-5%,-8%,0) rotate(1deg)}}
+@media(max-width:700px){
+  .css-glow i{filter:blur(26px) saturate(1.1);opacity:.5}
+  .css-glow::before,.css-glow::after{filter:blur(34px);opacity:.28}
+}
+@media(prefers-reduced-motion:reduce){
+  .css-glow i,.css-glow::before,.css-glow::after{animation:none!important}
+}
 </style>
 <script type="application/ld+json">
 {
