@@ -1495,6 +1495,39 @@ body.reduce-motion .reveal{opacity:1!important;transform:none!important}
   .satuan-config{grid-template-columns:1fr}
   .satuan-config .sat-toggle{font-size:.98rem}
 }
+
+/* SATUAN STEPPER REDESIGN 2026-12-31, skills: better-motion,
+   mobile-native, interaction-design. Perfect circles, never oval:
+   fixed 44px square, aspect-ratio locked, min-height matched.
+   Press scale 0.96 in 150ms ease-out, transitions on transform and
+   background only, tap highlight off, touch-action manipulation. */
+.satuan-config .sat-row{transition:border-color .2s ease-out,box-shadow .2s ease-out,background .2s ease-out}
+.satuan-config .sat-row.picked{background:#fff8ec}
+.satuan-config .sat-toggle{-webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none}
+.satuan-config .sat-check{transition:background .18s ease-out,border-color .18s ease-out,color .18s ease-out,transform .18s ease-out}
+.satuan-config .sat-stepper{background:var(--paper,#f7f0dd);border:1.5px solid rgba(23,56,36,.28);
+  border-radius:999px;padding:3px;gap:2px}
+.satuan-config .sat-stepper button{
+  width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;
+  aspect-ratio:1/1;flex:0 0 44px;border-radius:50%;padding:0;margin:0;
+  display:grid;place-items:center;font-size:1.15rem;font-weight:800;line-height:1;
+  background:#fff;border:1px solid rgba(23,56,36,.18);color:var(--olive-950);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  user-select:none;-webkit-user-select:none;
+  transition:transform .15s ease-out,background .15s ease-out,opacity .15s ease-out}
+.satuan-config .sat-stepper button:not(:disabled):active{transform:scale(.96);background:#f3e7cf}
+.satuan-config .sat-stepper button:disabled{opacity:.32;cursor:default}
+@media(hover:hover) and (pointer:fine){
+  .satuan-config .sat-stepper button:not(:disabled):hover{background:#f3e7cf}
+  .satuan-config .sat-row:hover{border-color:rgba(224,106,31,.55)}
+}
+.satuan-config .sat-stepper b{min-width:1.9rem;text-align:center;font-variant-numeric:tabular-nums;
+  font-size:1rem;color:var(--olive-950)}
+@media(prefers-reduced-motion:reduce){
+  .satuan-config .sat-stepper button,.satuan-config .sat-row,.satuan-config .sat-check{transition:none}
+  .satuan-config .sat-stepper button:not(:disabled):active{transform:none}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -2480,7 +2513,14 @@ onScroll();
       const t=row.querySelector("[data-satuan-item]");
       if(t)t.setAttribute("aria-pressed",String(qty>0));
       const c=row.querySelector("[data-sat-count]");
-      if(c)c.textContent=qty;
+      if(c&&c.textContent!==String(qty)){
+        c.textContent=qty;
+        if(c.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          c.animate([{transform:"translateY(4px)",opacity:.3},{transform:"none",opacity:1}],
+            {duration:180,easing:"cubic-bezier(.22,1,.36,1)"});
+      }
+      const minus=row.querySelector('[data-sat-qty="-1"]');
+      if(minus)minus.disabled=qty===0;
     });
     if(satCount)satCount.textContent=totalQty?totalQty+" alat dipilih":"Belum ada alat dipilih";
     if(satList)satList.textContent=items.length
